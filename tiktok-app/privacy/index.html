@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Shorts Studio Creator Workbench</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --blue: #0071e3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { font-weight: 700; color: var(--text); font-size: 15px; }
+    .nav-links { display: flex; gap: 16px; font-size: 14px; }
+    .nav-links a { color: #374151; }
+    .doc {
+      max-width: 900px;
+      margin: 32px auto 64px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 38px;
+      box-shadow: 0 10px 30px rgba(17, 24, 39, 0.05);
+    }
+    h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.02em; }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+    h2 { margin: 28px 0 10px; font-size: 19px; color: #111827; }
+    p, li { color: #374151; font-size: 15px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      background: #f3f4f6;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/shorts-studio-app/tiktok-app/">Shorts Studio Creator Workbench</a>
+      <nav class="nav-links" aria-label="Legal navigation">
+        <a href="/shorts-studio-app/tiktok-app/">Overview</a>
+        <a href="/shorts-studio-app/tiktok-app/privacy/"><strong>Privacy Policy</strong></a>
+        <a href="/shorts-studio-app/tiktok-app/terms/">Terms of Service</a>
+        <a href="/shorts-studio-app/tiktok-app/#workflow">Direct Post Composer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc">
+    <h1>Privacy Policy</h1>
+    <div class="meta">Effective Date: December 6, 2026 &middot; Application: Shorts Studio Creator Workbench (<code>ShortsFactoryBruce</code>)</div>
+
+    <p>
+      This Privacy Policy explains how <strong>Shorts Studio Creator Workbench</strong> ("the App", "we", "our") collects, uses, stores, and protects information when a creator connects a TikTok account using TikTok Login Kit and the TikTok Content Posting API.
+    </p>
+
+    <h2>1. Information We Access via TikTok APIs</h2>
+    <p>When you explicitly authorize the App through TikTok's official OAuth 2.0 PKCE login screen, we access only the limited data permitted by the scopes you approve:</p>
+    <ul>
+      <li><strong>Basic Account Identity (<code>user.info.basic</code>):</strong> Your TikTok <code>open_id</code>, <code>union_id</code>, display name, username/handle, and profile avatar URL, used solely to confirm which account is connected before publishing.</li>
+      <li><strong>Creator Publishing Capabilities (<code>video.publish</code>):</strong> Live creator settings returned by TikTok's <code>/v2/post/publish/creator_info/query/</code> endpoint (<code>privacy_level_options</code>, <code>comment_disabled</code>, <code>duet_disabled</code>, <code>stitch_disabled</code>, and <code>max_video_post_duration_sec</code>), used strictly to render accurate posting options and enforce TikTok's limits.</li>
+      <li><strong>OAuth Tokens &amp; Publish Status (<code>video.upload</code>, <code>video.publish</code>):</strong> Short-lived OAuth access tokens, refresh tokens, and temporary <code>publish_id</code> status identifiers returned when you upload or publish a video.</li>
+    </ul>
+
+    <h2>2. How We Use Your Information</h2>
+    <ul>
+      <li>Authenticate your TikTok account and keep your active session refreshed upon your request.</li>
+      <li>Display your TikTok profile name, avatar, and permitted posting controls inside the Direct Post Composer before you upload any video.</li>
+      <li>Transmit only the video file, title/caption, privacy level, interaction permissions, commercial content disclosures, and AI-generated content label that you explicitly select to TikTok's official API endpoints (<code>open.tiktokapis.com</code>).</li>
+      <li>Track the completion status of videos you upload so you can verify when a draft or direct post finishes processing.</li>
+    </ul>
+
+    <h2>3. Storage, Security &amp; Data Minimization</h2>
+    <div class="box">
+      <strong>Local-First Architecture:</strong> Shorts Studio Creator Workbench runs locally on the creator's desktop workstation. OAuth tokens and TikTok API credentials are saved strictly on the creator's local filesystem inside a user-private directory (<code>~/.config/youtube-shorts-agent/</code>) protected with owner-only file permissions (<code>chmod 600</code>). Credentials and OAuth tokens are never transmitted to any third-party cloud database or advertising network.
+    </div>
+    <p>
+      All communication with TikTok APIs occurs exclusively over encrypted HTTPS (TLS 1.2+). Any optional read-only dashboard snapshot synced to the creator's private mirror server passes an automated secret-redaction check to guarantee zero OAuth tokens, refresh tokens, or API secrets are ever uploaded.
+    </p>
+
+    <h2>4. Data Sharing &amp; Disclosure</h2>
+    <p>
+      We do <strong>not</strong> sell, rent, trade, or share your TikTok data, OAuth tokens, or video files with third parties, data brokers, or advertisers. Data is transmitted solely to TikTok's official APIs (<code>https://open.tiktokapis.com</code>) to execute actions you initiate, or when required by applicable law.
+    </p>
+
+    <h2>5. Data Retention &amp; Deletion (How to Revoke Access)</h2>
+    <p>We retain local OAuth tokens and upload logs only while your account remains connected to the App. You may revoke access and delete your data at any time using either or both methods:</p>
+    <ul>
+      <li><strong>Revoke inside TikTok:</strong> Open the TikTok app &rarr; <em>Settings and privacy</em> &rarr; <em>Security and permissions</em> &rarr; <em>Apps and services permissions</em> &rarr; select <code>ShortsFactoryBruce</code> &rarr; tap <em>Remove access</em>.</li>
+      <li><strong>Delete Local Data:</strong> Delete the corresponding local token file (<code>~/.config/youtube-shorts-agent/tiktok_token_*.json</code>) on your workstation, or contact us to request assistance with data removal.</li>
+    </ul>
+
+    <h2>6. Children's Privacy</h2>
+    <p>
+      Shorts Studio Creator Workbench is intended solely for adult content creators and channel operators who meet TikTok's minimum age and eligibility requirements. We do not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction).
+    </p>
+
+    <h2>7. Updates to This Policy &amp; Contact</h2>
+    <p>
+      We may update this Privacy Policy from time to time to reflect changes in TikTok API requirements or application features. The effective date at the top of this page will always reflect the latest version.
+    </p>
+    <p>
+      If you have questions about this Privacy Policy or wish to exercise any data rights, please contact the developer at <a href="mailto:wongupou@gmail.com">wongupou@gmail.com</a>.
+    </p>
+
+    <footer>
+      <span>Shorts Studio Creator Workbench (<code>ShortsFactoryBruce</code>)</span>
+      <span><a href="/shorts-studio-app/tiktok-app/">Overview</a> &middot; <a href="/shorts-studio-app/tiktok-app/terms/">Terms of Service</a></span>
+    </footer>
+  </main>
+</body>
+</html>

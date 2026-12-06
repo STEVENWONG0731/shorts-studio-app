@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shorts Studio Creator Workbench — Official TikTok Integration</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-soft: #f9fafb;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #fe2c55;
+      --accent-dark: #d91e45;
+      --teal: #0f766e;
+      --blue: #0071e3;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #111827 0%, #fe2c55 100%);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a { color: #374151; }
+    .nav-links a.btn-nav {
+      background: #111827;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .nav-links a.btn-nav:hover {
+      background: #000;
+      text-decoration: none;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 42px 36px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fff1f2;
+      color: #be123c;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 26px;
+      font-size: 17px;
+      color: #4b5563;
+      max-width: 760px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      letter-spacing: -0.01em;
+    }
+    .card p { margin: 0 0 12px; color: #4b5563; font-size: 14.5px; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .step-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .step-num {
+      display: inline-flex;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #111827;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .step-item h3 { margin: 0 0 6px; font-size: 15px; }
+    .step-item p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      background: #f3f4f6;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #111827;
+    }
+    ul.clean-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: #374151;
+      font-size: 14.5px;
+    }
+    ul.clean-list li { margin-bottom: 8px; }
+    footer {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/shorts-studio-app/tiktok-app/">
+        <span class="brand-mark">SS</span>
+        <span>Shorts Studio Creator Workbench</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/shorts-studio-app/tiktok-app/">Overview</a>
+        <a href="/shorts-studio-app/tiktok-app/privacy/">Privacy Policy</a>
+        <a href="/shorts-studio-app/tiktok-app/terms/">Terms of Service</a>
+        <a class="btn-nav" href="#workflow">Open Direct Post Composer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">Desktop Creator Tool · Official TikTok API Integration</div>
+      <h1>Shorts Studio Creator Workbench</h1>
+      <p class="lead">
+        Shorts Studio Creator Workbench (<code>ShortsFactoryBruce</code>) is a desktop video production and publishing workspace built for independent educational creators. It helps creators edit original 9:16 vertical short-form science, space, business, and history videos locally and publish them directly to their own authorized TikTok accounts with full preview, privacy control, and commercial &amp; AI disclosure compliance.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#workflow">Launch TikTok Direct Post Composer</a>
+        <a class="btn btn-secondary" href="/shorts-studio-app/tiktok-app/privacy/">Read Privacy Policy</a>
+        <a class="btn btn-secondary" href="/shorts-studio-app/tiktok-app/terms/">Read Terms of Service</a>
+      </div>
+    </section>
+
+    <section id="workflow" class="card" style="margin-bottom: 24px;">
+      <h2>Creator-Controlled Publishing Workflow</h2>
+      <p>
+        Every upload and publication is explicitly initiated and configured by the authenticated account owner in our local desktop interface. No third-party watermarks or unauthorized edits are added.
+      </p>
+      <div class="steps">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <h3>OAuth 2.0 Login Kit</h3>
+          <p>Creators connect their own TikTok account via TikTok's official Desktop OAuth 2.0 PKCE consent flow (<code>localhost</code> callback).</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <h3>Live Creator Capabilities</h3>
+          <p>Before composing, the app queries <code>/v2/post/publish/creator_info/query/</code> to display the creator's identity, allowed privacy options, interaction defaults, and max video duration.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <h3>Preview &amp; Disclosures</h3>
+          <p>Creators preview their watermark-free 9:16 MP4, edit the caption, explicitly pick a privacy level, configure Comment/Duet/Stitch toggles, and declare commercial or AI-generated content.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <h3>Direct Post or Inbox Draft</h3>
+          <p>Upon explicit confirmation of TikTok's Music Usage Confirmation (and Branded Content Policy when applicable), the video is chunk-uploaded via TikTok's official Content Posting API.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom: 24px;">
+      <h2>Official TikTok API Products &amp; Scopes Used</h2>
+      <p>We request strictly the minimum scopes required for creator authentication, video preview validation, and creator-approved publishing:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Scope</th>
+            <th>API Product</th>
+            <th>Exact Purpose in Shorts Studio Creator Workbench</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>user.info.basic</code></td>
+            <td>Login Kit</td>
+            <td>Displays the connected creator's display name and unique account identifier so multi-channel creators always confirm which TikTok account they are publishing to.</td>
+          </tr>
+          <tr>
+            <td><code>video.upload</code></td>
+            <td>Content Posting API (Drafts)</td>
+            <td>Uploads finished 9:16 videos to the creator's TikTok Inbox drafts when the creator prefers to finish editing inside the TikTok mobile app.</td>
+          </tr>
+          <tr>
+            <td><code>video.publish</code></td>
+            <td>Content Posting API (Direct Post)</td>
+            <td>Queries <code>creator_info</code> and publishes creator-approved videos directly to TikTok with explicit privacy level, interaction permissions, commercial content disclosures, and AIGC labels.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Privacy, Security &amp; Data Minimization</h2>
+        <ul class="clean-list">
+          <li><strong>Local-Only Credential Storage:</strong> OAuth access and refresh tokens are stored exclusively on the creator's local workstation with restricted owner-only file permissions (<code>chmod 600</code>).</li>
+          <li><strong>Zero Data Resale or Ad Tracking:</strong> We never sell, rent, or transfer TikTok user profile data, tokens, or video metadata to third parties.</li>
+          <li><strong>Instant Revocation:</strong> Creators can revoke app permissions at any time from TikTok App Settings &rarr; Security &amp; Permissions &rarr; Apps and services permissions.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Creator Compliance &amp; Contact</h2>
+        <ul class="clean-list">
+          <li><strong>Zero Watermarks:</strong> Exported videos are clean 1080&times;1920 vertical MP4 files owned by the creator.</li>
+          <li><strong>Full Policy Alignment:</strong> Built to adhere strictly to TikTok Content Posting API UX Guidelines, Music Usage Confirmation, Branded Content Policy, and AIGC transparency rules.</li>
+          <li><strong>App Name:</strong> <code>ShortsFactoryBruce</code> (Shorts Studio Creator Workbench)</li>
+          <li><strong>Developer Support:</strong> <a href="mailto:wongupou@gmail.com">wongupou@gmail.com</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <footer>
+      <div>&copy; 2026 Shorts Studio Creator Workbench (<code>ShortsFactoryBruce</code>). All rights reserved.</div>
+      <div class="footer-links">
+        <a href="/shorts-studio-app/tiktok-app/">Product Overview</a>
+        <a href="/shorts-studio-app/tiktok-app/privacy/">Privacy Policy</a>
+        <a href="/shorts-studio-app/tiktok-app/terms/">Terms of Service</a>
+        <a href="#workflow">Direct Post Composer</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
