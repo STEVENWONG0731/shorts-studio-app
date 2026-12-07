@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Original Research &amp; Case Study Articles | Shorts Studio Educational Network</title>
+  <meta name="description" content="Original long-form written deep dives in astrophysics, orbital compute thermodynamics, and audited public-filing business economics." />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --soft: #f9fafb;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #0071e3;
+      --dark: #111827;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.06);
+      margin-bottom: 16px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: -0.02em; line-height: 1.25; }
+    .sub { margin: 0 0 16px; font-size: 14.5px; color: var(--muted); }
+    .social-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .social-btn:hover { background: #f3f4f6; }
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .offer-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      margin-bottom: 10px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .offer-btn:last-child { margin-bottom: 0; }
+    .offer-btn:hover { transform: translateY(-1px); border-color: #9ca3af; background: #fff; }
+    .offer-title { font-weight: 700; font-size: 15px; color: var(--text); }
+    .offer-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .offer-arrow {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .sponsor-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--dark);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .sponsor-btn:hover { background: #000; }
+    .disclosure {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .foot {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+    .foot a { color: var(--accent); }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .tier-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      background: var(--soft);
+    }
+    .tier-card.tier-highlight {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    .tier-card.tier-free {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+    .tier-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .tier-name { font-weight: 750; font-size: 15px; color: var(--text); }
+    .tier-price {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .tier-card.tier-free .tier-price { color: #047857; border-color: #a7f3d0; }
+    .tier-desc { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+    .tier-cta {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--dark);
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+    .tier-card.tier-highlight .tier-cta { background: var(--accent); }
+    .tier-card.tier-free .tier-cta { background: #059669; }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .top-nav a { color: var(--text); }
+    .top-nav a:hover { color: var(--accent); }
+    .article-wrap { max-width: 780px; margin: 0 auto; padding: 28px 18px 64px; }
+    .article-body p { margin: 0 0 14px; font-size: 15.5px; line-height: 1.72; color: #1f2937; }
+    .article-body h2 { margin: 26px 0 10px; font-size: 20px; letter-spacing: -0.02em; color: var(--text); }
+    .article-body h3 { margin: 18px 0 8px; font-size: 16px; color: var(--text); }
+    .data-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin: 16px 0 18px;
+    }
+    .data-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    .data-table th, .data-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .data-table th { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .eq-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      color: #0f172a;
+    }
+    .disclaimer-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 13px;
+      margin: 14px 0;
+    }
+    </style>
+</head>
+<body>
+  <main class="article-wrap">
+    <nav class="top-nav">
+      <a href="/shorts-studio-app/links/">Shorts Studio Home</a> &middot;
+      <a href="/shorts-studio-app/articles/">Research Articles</a> &middot;
+      <a href="/shorts-studio-app/links/">All 6 Channels</a> &middot;
+      <a href="/shorts-studio-app/links/ch3/50-brand-playbooks/">Brand Playbook</a> &middot;
+      <a href="/shorts-studio-app/links/ch4/50-ai-templates/">AI Playbook</a>
+    </nav>
+
+    <section class="card">
+      <div class="pill">Original Editorial Research &amp; Video Companion Archive</div>
+      <h1>Deep-Dive Research Articles &amp; Case Studies</h1>
+      <p class="sub">Long-form data-backed written analyses accompanying our educational YouTube documentaries across space engineering, planetary physics, and business unit economics.</p>
+    </section>
+
+    <article class="card">  <div class="pill">Space Engineering &amp; Thermodynamics &middot; 7 min read</div>  <h2 style="margin:0 0 8px;font-size:20px;"><a href="/shorts-studio-app/articles/lf001-orbital-supercomputers/">Why Putting AI Data Centers in Space Is a Physics Trap</a></h2>  <p class="sub">Why Silicon Valley is looking past the power grid — and the brutal thermodynamics waiting 500 kilometers up.</p>  <div class="social-row" style="margin-bottom:12px;"><span class="social-btn" style="font-size:11.5px;padding:4px 10px;">Space</span><span class="social-btn" style="font-size:11.5px;padding:4px 10px;">Orbital Data Centers</span><span class="social-btn" style="font-size:11.5px;padding:4px 10px;">AI Supercomputers</span><span class="social-btn" style="font-size:11.5px;padding:4px 10px;">Space Engineering</span></div>  <a class="tier-cta" style="background:var(--accent);" href="/shorts-studio-app/articles/lf001-orbital-supercomputers/">Read Full Research Article &rarr;</a></article><article class="card">  <div class="pill">Astrophysics &amp; Extreme Survival &middot; 7 min read</div>  <h2 style="margin:0 0 8px;font-size:20px;"><a href="/shorts-studio-app/articles/lf002-extreme-worlds/">Surviving 1 Second on 4 Lethal Worlds: Venus, Saturn&#x27;s Rings, a Solar Flare &amp; a Neutron Star</a></h2>  <p class="sub">From 92 atmospheres of crushing acid to 200 billion Gs — the real astrophysics of how long human biology and spacecraft actually last.</p>  <div class="social-row" style="margin-bottom:12px;"><span class="social-btn" style="font-size:11.5px;padding:4px 10px;">Space</span><span class="social-btn" style="font-size:11.5px;padding:4px 10px;">Astrophysics</span><span class="social-btn" style="font-size:11.5px;padding:4px 10px;">What If Space</span><span class="social-btn" style="font-size:11.5px;padding:4px 10px;">Venus</span></div>  <a class="tier-cta" style="background:var(--accent);" href="/shorts-studio-app/articles/lf002-extreme-worlds/">Read Full Research Article &rarr;</a></article><article class="card">  <div class="pill">Business Strategy &amp; Public Filing Math &middot; 6 min read</div>  <h2 style="margin:0 0 8px;font-size:20px;"><a href="/shorts-studio-app/articles/lf003-retail-margin-paradox/">Why Costco Makes 3.8% While Nvidia Makes 66.1% (Real Filing Math)</a></h2>  <p class="sub">Educational business case study breaking down public financial filings across Costco ($303.1B rev, 3.8% op margin), Apple ($478.8B rev, 33.0% op margin), and Nvidia ($215.9B rev, 66.1% op margin).</p>  <div class="social-row" style="margin-bottom:12px;"><span class="social-btn" style="font-size:11.5px;padding:4px 10px;">Business Strategy</span><span class="social-btn" style="font-size:11.5px;padding:4px 10px;">Costco Business Model</span><span class="social-btn" style="font-size:11.5px;padding:4px 10px;">Profit Margins Explained</span><span class="social-btn" style="font-size:11.5px;padding:4px 10px;">Corporate Economics</span></div>  <a class="tier-cta" style="background:var(--accent);" href="/shorts-studio-app/articles/lf003-retail-margin-paradox/">Read Full Research Article &rarr;</a></article>
+
+    <div class="foot">
+      <a href="/shorts-studio-app/links/">Home</a> &middot;
+      <a href="/shorts-studio-app/links/">6-Channel Resource Hubs</a> &middot;
+      <a href="mailto:sfwongu0732@gmail.com">Editorial &amp; Sponsorship Desk (sfwongu0732@gmail.com)</a>
+    </div>
+  </main>
+</body>
+</html>

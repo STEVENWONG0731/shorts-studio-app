@@ -121,6 +121,119 @@
       margin-top: 20px;
     }
     .foot a { color: var(--accent); }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .tier-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      background: var(--soft);
+    }
+    .tier-card.tier-highlight {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    .tier-card.tier-free {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+    .tier-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .tier-name { font-weight: 750; font-size: 15px; color: var(--text); }
+    .tier-price {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .tier-card.tier-free .tier-price { color: #047857; border-color: #a7f3d0; }
+    .tier-desc { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+    .tier-cta {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--dark);
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+    .tier-card.tier-highlight .tier-cta { background: var(--accent); }
+    .tier-card.tier-free .tier-cta { background: #059669; }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .top-nav a { color: var(--text); }
+    .top-nav a:hover { color: var(--accent); }
+    .article-wrap { max-width: 780px; margin: 0 auto; padding: 28px 18px 64px; }
+    .article-body p { margin: 0 0 14px; font-size: 15.5px; line-height: 1.72; color: #1f2937; }
+    .article-body h2 { margin: 26px 0 10px; font-size: 20px; letter-spacing: -0.02em; color: var(--text); }
+    .article-body h3 { margin: 18px 0 8px; font-size: 16px; color: var(--text); }
+    .data-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin: 16px 0 18px;
+    }
+    .data-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    .data-table th, .data-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .data-table th { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .eq-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      color: #0f172a;
+    }
+    .disclaimer-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 13px;
+      margin: 14px 0;
+    }
     </style>
 </head>
 <body>
@@ -128,7 +241,7 @@
     <section class="card">
       <div class="pill">Official Creator Resource Hub</div>
       <h1>One Second Physics · Space &amp; Extreme Science Picks</h1>
-      <p class="sub">Curated astrophysics learning platforms, telescopes &amp; deep-space books</p>
+      <p class="sub">Day-1 STEM courses, astrophysics simulations &amp; data-doc visual resources</p>
       <div class="social-row">
         <a class="social-btn" href="https://www.youtube.com/@OneSecondPhysics" target="_blank" rel="noopener noreferrer">YouTube @OneSecondPhysics</a><a class="social-btn" href="https://www.tiktok.com/@wongbruce87" target="_blank" rel="noopener noreferrer">TikTok @wongbruce87</a>
       </div>
@@ -136,17 +249,18 @@
 
     
 
+    <section class="card" id="tiers">  <h2 class="section-title">Playbooks, Starter Packs &amp; Custom B2B Services</h2>  <div class="tier-grid"><div class="tier-card tier-free" id="free-starter">  <div class="tier-head">    <div class="tier-name">Free Starter Pack: Extreme Physics &amp; Orbital Compute Reference Notes</div>    <span class="tier-price">$0+ Free</span>  </div>  <p class="tier-desc">Companion equations, planetary telemetry tables &amp; survival verdicts from our 1 Second On... and Orbital AI deep dives.</p>  <a class="tier-cta" href="mailto:sfwongu0732@gmail.com?subject=Early%20Access%20Request%20%E2%80%94%20Free%20Starter%20Pack%3A%20Extreme%20Physics%20%26%20Orbital%20Compute%20Reference%20Notes%20%28%240%2B%20Free%29">Email for Free Starter Copy →</a></div><div class="tier-card tier-highlight">  <div class="tier-head">    <div class="tier-name">Complete Space &amp; Extreme Physics Visual Compendium</div>    <span class="tier-price">$29 USD</span>  </div>  <p class="tier-desc">Full high-resolution physics equation sheets, planetary survival matrices &amp; 1080p infographic packs for STEM educators.</p>  <a class="tier-cta" href="mailto:sfwongu0732@gmail.com?subject=Early%20Access%20Request%20%E2%80%94%20Complete%20Space%20%26%20Extreme%20Physics%20Visual%20Compendium%20%28%2429%20USD%29">Request Early Access ($29 USD) →</a></div><div class="tier-card">  <div class="tier-head">    <div class="tier-name">Custom Data-Doc Science Explainer Video &amp; AI Workflow (B2B)</div>    <span class="tier-price">$149–$399 USD</span>  </div>  <p class="tier-desc">Done-for-you 60s–3m data-driven motion-graphics explainer video or scientific visual pipeline for STEM &amp; deep-tech brands.</p>  <a class="tier-cta" href="mailto:sfwongu0732@gmail.com?subject=B2B%20Service%20Inquiry%20%E2%80%94%20Custom%20Data-Doc%20Science%20Explainer%20Video%20%26%20AI%20Workflow%20%28B2B%29%20%28One%20Second%20Physics%29">Book Custom B2B Sprint ($149–$399)</a></div></div></section>
+
     
 
     <section class="card">
       <h2 class="section-title">Brand Sponsorships &amp; Business Inquiries</h2>
-      <p class="sub" style="margin-bottom:10px;">Available for dedicated Shorts, 8–10 min deep-dive integrations, and creator tool partnerships (sfwongu0732@gmail.com).</p>
+      <p class="sub" style="margin-bottom:10px;">Available for dedicated Shorts, 8–10 min deep-dive integrations, and custom data-doc / AI workflow partnerships (sfwongu0732@gmail.com).</p>
       <a class="sponsor-btn" href="mailto:sfwongu0732@gmail.com?subject=Brand%20Sponsorship%20Inquiry%20%E2%80%94%20One%20Second%20Physics%20%28Space%20EN%29">Email sfwongu0732@gmail.com for Partnerships</a>
     </section>
 
     <div class="foot">
-      <a href="/shorts-studio-app/links/">Explore All 6 Creator Channels</a> &middot;
-      <a href="/shorts-studio-app/tiktok-app/">Shorts Studio Creator Workbench</a>
+      <a href="/shorts-studio-app/links/">Explore All 6 Creator Channels</a> &middot; <a href="/shorts-studio-app/articles/">Research Articles</a> &middot; <a href="/shorts-studio-app/tiktok-app/">Shorts Studio Creator Workbench</a>
     </div>
   </main>
 </body>

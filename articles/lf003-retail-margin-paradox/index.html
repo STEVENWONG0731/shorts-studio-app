@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Costco Makes 3.8% While Nvidia Makes 66.1% (Real Filing Math) | Hidden Price Tag Lab</title>
+  <meta name="description" content="Educational business case study breaking down public financial filings across Costco ($303.1B rev, 3.8% op margin), Apple ($478.8B rev, 33.0% op margin), and " />
+  <meta name="keywords" content="Business Strategy, Costco Business Model, Profit Margins Explained, Corporate Economics, Unit Economics, Operating Margin, Business Case Study" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Why Costco Makes 3.8% While Nvidia Makes 66.1% (Real Filing Math)" />
+  <meta property="og:description" content="Educational business case study breaking down public financial filings across Costco ($303.1B rev, 3.8% op margin), Apple ($478.8B rev, 33.0% op margin), and Nvidia ($215.9B rev, 66.1% op margin)." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why Costco Makes 3.8% While Nvidia Makes 66.1% (Real Filing Math)", "description": "Educational business case study breaking down public financial filings across Costco ($303.1B rev, 3.8% op margin), Apple ($478.8B rev, 33.0% op margin), and Nvidia ($215.9B rev, 66.1% op margin).", "datePublished": "2026-12-07", "author": {"@type": "Organization", "name": "Hidden Price Tag Lab"}, "publisher": {"@type": "Organization", "name": "Shorts Studio Educational Network"}, "inLanguage": "en-US", "keywords": "Business Strategy, Costco Business Model, Profit Margins Explained, Corporate Economics, Unit Economics, Operating Margin, Business Case Study"}</script>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --soft: #f9fafb;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #0071e3;
+      --dark: #111827;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.06);
+      margin-bottom: 16px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: -0.02em; line-height: 1.25; }
+    .sub { margin: 0 0 16px; font-size: 14.5px; color: var(--muted); }
+    .social-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .social-btn:hover { background: #f3f4f6; }
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .offer-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      margin-bottom: 10px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .offer-btn:last-child { margin-bottom: 0; }
+    .offer-btn:hover { transform: translateY(-1px); border-color: #9ca3af; background: #fff; }
+    .offer-title { font-weight: 700; font-size: 15px; color: var(--text); }
+    .offer-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .offer-arrow {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .sponsor-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--dark);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .sponsor-btn:hover { background: #000; }
+    .disclosure {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .foot {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+    .foot a { color: var(--accent); }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .tier-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      background: var(--soft);
+    }
+    .tier-card.tier-highlight {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    .tier-card.tier-free {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+    .tier-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .tier-name { font-weight: 750; font-size: 15px; color: var(--text); }
+    .tier-price {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .tier-card.tier-free .tier-price { color: #047857; border-color: #a7f3d0; }
+    .tier-desc { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+    .tier-cta {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--dark);
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+    .tier-card.tier-highlight .tier-cta { background: var(--accent); }
+    .tier-card.tier-free .tier-cta { background: #059669; }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .top-nav a { color: var(--text); }
+    .top-nav a:hover { color: var(--accent); }
+    .article-wrap { max-width: 780px; margin: 0 auto; padding: 28px 18px 64px; }
+    .article-body p { margin: 0 0 14px; font-size: 15.5px; line-height: 1.72; color: #1f2937; }
+    .article-body h2 { margin: 26px 0 10px; font-size: 20px; letter-spacing: -0.02em; color: var(--text); }
+    .article-body h3 { margin: 18px 0 8px; font-size: 16px; color: var(--text); }
+    .data-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin: 16px 0 18px;
+    }
+    .data-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    .data-table th, .data-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .data-table th { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .eq-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      color: #0f172a;
+    }
+    .disclaimer-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 13px;
+      margin: 14px 0;
+    }
+    </style>
+</head>
+<body>
+  <main class="article-wrap">
+    <nav class="top-nav">
+      <a href="/shorts-studio-app/links/">Shorts Studio Home</a> &middot;
+      <a href="/shorts-studio-app/articles/">Research Articles</a> &middot;
+      <a href="/shorts-studio-app/links/ch3/">Hidden Price Tag Lab Hub</a> &middot;
+      <a href="/shorts-studio-app/links/">All 6 Channels</a>
+    </nav>
+
+    <article class="card article-body">
+      <div class="pill">Business Strategy &amp; Public Filing Math &middot; 6 min read &middot; 1,342 words</div>
+      <h1 style="font-size:28px;">Why Costco Makes 3.8% While Nvidia Makes 66.1% (Real Filing Math)</h1>
+      <p class="sub" style="font-size:16px;">Educational business case study breaking down public financial filings across Costco ($303.1B rev, 3.8% op margin), Apple ($478.8B rev, 33.0% op margin), and Nvidia ($215.9B rev, 66.1% op margin).</p>
+      <div class="social-row" style="margin-bottom:14px;">
+        <span class="social-btn">Channel: Hidden Price Tag Lab</span>
+        <span class="social-btn">Published: 2026-12-07</span>
+        <span class="social-btn">4 Chapters</span>
+      </div>
+
+      <div class="disclaimer-box"><strong>Editorial &amp; Educational Disclaimer:</strong> This research article analyzes publicly available financial filings and retail business models for educational purposes only. Nothing on this page is personal financial, investment, tax, or legal advice.</div>
+
+      <div class="data-box">
+        <div class="data-kicker">IN THIS DEEP DIVE</div>
+        <ol style="margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.7;">
+          <li><a href="#ch01" style="color:var(--accent);">1. The 3.8% Margin Paradox</a></li><li><a href="#ch02" style="color:var(--accent);">2. Where Every $100 Bill Goes</a></li><li><a href="#ch03" style="color:var(--accent);">3. 4-Year Filing Trajectory</a></li><li><a href="#ch04" style="color:var(--accent);">4. Three Moats &amp; Practical Lessons</a></li>
+        </ol>
+      </div>
+
+      <div class="data-box">  <div class="data-kicker">VERIFIED PUBLIC FILING SNAPSHOT</div>  <h3>Costco vs. Apple vs. Nvidia — Audited Margin &amp; Scale Comparison</h3>  <table class="data-table">    <thead><tr><th>Company</th><th>Annual Revenue</th><th>Gross Margin</th><th>Operating Margin</th><th>Net Margin</th></tr></thead>    <tbody><tr><td><strong>Costco Wholesale Corporation (COST)</strong></td><td>$303.15B</td><td>12.8%</td><td><strong>3.8%</strong></td><td>3.0%</td></tr><tr><td><strong>Apple Inc. (AAPL)</strong></td><td>$478.83B</td><td>48.8%</td><td><strong>33.0%</strong></td><td>27.6%</td></tr><tr><td><strong>NVIDIA Corporation (NVDA)</strong></td><td>$215.94B</td><td>74.9%</td><td><strong>66.1%</strong></td><td>62.5%</td></tr></tbody>  </table>  <p class="disclosure">Source: Yahoo Finance / Public SEC Financial Filings (yfinance). Educational business-model analysis only — strictly not investment or financial advice.</p></div>
+
+      <section id="ch01">  <h2>1. The 3.8% Margin Paradox</h2>  <p>Look closely at two giant American companies in public filings. First is Costco, generating 303.1 billion dollars in annual revenue, selling bulk groceries, electronics, rotisserie chickens, and its famous one-dollar-fifty hot dog combo to tens of millions of paying households. Second is Nvidia, generating 215.9 billion dollars in annual revenue selling specialized silicon chips and enterprise networking racks that power artificial intelligence data centers worldwide.</p><p>At first glance, Costco appears significantly larger at the top line, bringing over 87 billion dollars more cash through physical registers every single year. Most people assume the bigger warehouse chain with 303 billion dollars moving through physical aisles keeps roughly similar profit per sale, or at least half as much per dollar as a major hardware supplier. Yet audited public filings reveal one of the sharpest business paradoxes in modern capitalism.</p><p>When Costco brings in one hundred dollars at the cash register, its operating profit is only 3.8 percent, or three dollars and eighty cents after paying suppliers and operating expenses. When Nvidia records one hundred dollars in data-center revenue, its operating margin stands at 66.1 percent, generating over 17 times more operating profit from every single revenue dollar. Put simply, Nvidia earns roughly 142.7 billion dollars of operating profit on 215.9 billion of annual revenue, whereas Costco earns roughly 11.5 billion dollars on 303.1 billion of sales.</p><p>And remember Apple right alongside them: selling hardware and recurring digital services to earn roughly 158.0 billion dollars in operating profit on 478.8 billion dollars of total revenue. In this educational case study using verified public filings—strictly not investment or financial advice—we are breaking down how three completely different businesses, Costco at 303.1 billion, Nvidia at 215.9 billion, and Apple at 478.8 billion, engineer cash flow in totally opposite ways. Even more surprising: why would a company earning just 3.8 cents on the dollar intentionally refuse to raise its retail markups even when shoppers fiercely love the brand and renew at record rates? The answer hides inside every single hundred-dollar receipt.</p>  <div class="data-box">  <div class="data-kicker">ANNUAL REVENUE</div>  <h3>Top-Line Cash Scale</h3>    <table class="data-table"><thead><tr><th>Metric</th><th>Value</th><th>Context</th></tr></thead>  <tbody><tr><td><strong>Apple</strong></td><td>$478.8B</td><td>Devices + Services</td></tr><tr><td><strong>Costco</strong></td><td>$303.1B</td><td>Warehouse Clubs</td></tr><tr><td><strong>Nvidia</strong></td><td>$215.9B</td><td>AI Silicon &amp; CUDA</td></tr></tbody></table><p class="disclosure">2026 SEC Filings</p></div><div class="data-box">  <div class="data-kicker">AUDITED OPERATING EARNINGS</div>  <h3>Lower Sales, Higher Operating Profit</h3>  <p class="sub" style="margin-bottom:6px;">Annual operating income (2026 public filings)</p>  <table class="data-table"><thead><tr><th>Metric</th><th>Value</th><th>Context</th></tr></thead>  <tbody><tr><td><strong>Apple</strong></td><td>$158.0B</td><td>33.0% margin</td></tr><tr><td><strong>Nvidia</strong></td><td>$142.7B</td><td>66.1% margin</td></tr><tr><td><strong>Costco</strong></td><td>$11.5B</td><td>3.8% margin</td></tr></tbody></table><p class="disclosure">Source: Yahoo Finance / Public SEC Financial Filings (yfinance)</p></div></section><section id="ch02">  <h2>2. Where Every $100 Bill Goes</h2>  <p>To understand why revenue size alone misleads casual observers, let us trace one single one-hundred-dollar bill flowing through Costco&#x27;s registers versus Nvidia&#x27;s balance sheet. At Costco, out of every hundred dollars a member spends in the warehouse, roughly 87.2 dollars disappears immediately to pay suppliers for fresh produce, electronics, Kirkland private-label inventory, and cold-chain freight. That leaves a gross margin of just 12.8 dollars out of one hundred.</p><p>Another 9.0 dollars pays concrete warehouse leases, utilities, forklift crews, and competitive store payroll. When the dust settles, Costco keeps roughly 3.8 dollars in operating profit per hundred-dollar receipt, earning approximately 11.5 billion dollars on 303.1 billion dollars of total sales. Why accept such razor-thin shelf profits when competitors charge twenty-five or thirty percent?</p><p>Because Costco enforces a strict fourteen-to-fifteen percent corporate markup ceiling by design. Instead of squeezing pennies on paper towels or olive oil, management pushes nearly all economic value back to shoppers, making membership practically mandatory for bulk families. Those predictable annual membership fees drop almost straight to the bottom line, stabilizing profits even when retail inflation squeezes competitors.</p><p>Now watch what happens to the exact same hundred-dollar bill inside Nvidia. Direct foundry cost takes only 25.1 dollars to pay manufacturing partners for silicon wafers, high-bandwidth memory, and advanced packaging, leaving a massive 74.9 percent gross margin. Even after investing aggressively in next-generation architecture, CUDA software ecosystems, and research engineers totaling 8.8 dollars per hundred, Nvidia retains roughly 66.1 dollars in operating profit, turning 215.9 billion dollars of annual revenue into about 142.7 billion dollars of operating earnings.</p><p>Meanwhile Apple sits strategically between these two extremes, bridging premium physical hardware and sticky digital services with a 48.8 percent gross margin and 33.0 percent operating margin across 478.8 billion dollars in sales, producing roughly 158.0 billion dollars in annual operating income without owning factories or big-box warehouses. Compare those three numbers side by side on a single hundred-dollar receipt: Costco keeps 3.8 dollars, Apple keeps 33.0 dollars, and Nvidia keeps 66.1 dollars before taxes. Yet every single one of those three companies built an enduring global business because its profit percentage matches its customer promise rather than copying someone else&#x27;s balance sheet.</p>  <div class="data-box">  <div class="data-kicker">$100 UNIT ECONOMICS WATERFALL</div>  <h3>Where Every $100 Bill Goes</h3>  <table class="data-table"><thead><tr><th>Line Item</th><th>Costco ($100 Receipt)</th><th>Nvidia ($100 Billed)</th></tr></thead>  <tbody><tr><td><strong>Cash Inflow</strong></td><td>$100.00 (Checkout)</td><td>$100.00 (Data Center)</td></tr><tr><td><strong>COGS / Foundry</strong></td><td>-$87.20 (Suppliers)</td><td>-$25.10 (Silicon)</td></tr><tr><td><strong>Store Ops / R&amp;D</strong></td><td>-$9.00 (Payroll)</td><td>-$8.80 (CUDA)</td></tr><tr><td><strong>Op Profit</strong></td><td>$3.80 (Pre-Tax)</td><td>$66.10 (Pre-Tax)</td></tr><tr><td><strong>Annual Operating Profit</strong></td><td><strong>Keeps $11.5B yearly</strong></td><td><strong>Keeps $142.7B yearly</strong></td></tr></tbody></table><p class="disclosure">Source: Yahoo Finance / Public SEC Financial Filings (yfinance)</p></div><div class="data-box">  <div class="data-kicker">HYBRID MODEL</div>  <h3>Apple&#x27;s Strategic Bridge</h3>    <table class="data-table"><thead><tr><th>Metric</th><th>Value</th><th>Context</th></tr></thead>  <tbody><tr><td><strong>Gross Margin</strong></td><td>48.8%</td><td>COGS $51.2/100</td></tr><tr><td><strong>Operating Margin</strong></td><td>33.0%</td><td>OpEx $15.8/100</td></tr><tr><td><strong>Operating Profit</strong></td><td>$158.0B</td><td>Zero Big-Box Stores</td></tr></tbody></table><p class="disclosure">Hardware + Services</p></div></section><section id="ch03">  <h2>3. 4-Year Filing Trajectory</h2>  <p>Public financial filings do not just show static snapshots—they reveal how dramatically economics diverge when a company shifts from linear store rollouts to scarce technical infrastructure. Between 2023 and 2026, audited annual revenue across these three giants tells two sharply different stories. Costco expanded steadily and reliably from 242.3 billion dollars in 2023 to 303.1 billion in 2026, demonstrating how resilient everyday household staples and club renewals remain across high interest rates and macro uncertainty.</p><p>Each new warehouse requires land acquisition, construction capital, local staffing, and regional distribution trucks, creating steady, linear, predictable compounding year after year. Even during supply-chain bottlenecks, Costco used its massive purchasing leverage across fewer than four thousand core items per club to keep shelves stocked at lower prices than regional supermarkets, reinforcing customer loyalty every single quarter. Apple climbed smoothly from 383.3 billion dollars to 478.8 billion over the same four-year window as over two billion active devices multiplied worldwide and high-margin services layered directly on top of hardware cycles.</p><p>Over that exact same four-year filing period, Nvidia surged from 27.0 billion dollars in 2023 to 215.9 billion in 2026, an extraordinary 8.0-fold revenue leap driven by global compute expansion. When we index all three businesses to one hundred at the start of the five-year historical monthly window from Yahoo Finance, we see the stark contrast between brick-and-mortar retail discipline and digital architecture leverage—remembering clearly that historical scale charts never predict or guarantee future market performance. Why could Costco never multiply revenue eightfold in four years even if consumer demand tripled tomorrow?</p><p>Because physical fulfillment faces hard spatial constraints: shelf space, parking capacity, municipal warehouse permits, and ocean container lead times. Building fifty brand-new warehouses takes real concrete, real steel, and billions in upfront physical capital expenditure before the first pallet sells. Reusable silicon architectures and proprietary software toolchains carry massive upfront research expenses, but once amortized across millions of accelerators, incremental demand converts rapidly into operating earnings.</p><p>That single contrast explains the great divide between physical retail durability and high-margin intellectual property leverage.</p>  <div class="data-box">  <div class="data-kicker">CONCRETE VS CODE</div>  <h3>4-Year Growth Multiple</h3>    <table class="data-table"><thead><tr><th>Metric</th><th>Value</th><th>Context</th></tr></thead>  <tbody><tr><td><strong>Nvidia</strong></td><td>8.0x</td><td>$27B -&gt; $216B</td></tr><tr><td><strong>Costco</strong></td><td>1.25x</td><td>$242B -&gt; $303B</td></tr><tr><td><strong>Apple</strong></td><td>1.25x</td><td>$383B -&gt; $479B</td></tr></tbody></table><p class="disclosure">Compounding Speed</p></div></section><section id="ch04">  <h2>4. Three Moats &amp; Practical Lessons</h2>  <p>So looking objectively across all three business models, which profit engine actually endures longest under multi-decade competitive pressure? High operating margins carry an invisible vulnerability that business historians watch closely: whenever one supplier earns 66.1 percent margins, the world&#x27;s largest cloud platforms gain a powerful financial incentive to design custom internal accelerators to bypass that architectural bottleneck over time. History shows that extraordinary profitability almost always invites extraordinary competition from customers who have deep engineering budgets.</p><p>Ultra-low retail margins, by contrast, work like quiet economic armor. No well-funded competitor wants to spend billions opening warehouses just to challenge an incumbent content with earning 3.8 percent at checkout, because raising prices breaks member trust while cutting prices below Costco leaves almost zero cash flow to service warehouse debt. Meanwhile Apple&#x27;s hybrid flywheel demonstrates why pairing durable physical products with recurring software services softens hardware replacement cycles and defends a 33.0 percent operating margin at nearly 479 billion dollars in scale.</p><p>The practical takeaway for anyone studying business strategy or launching a digital product today is crystal clear. Do not be seduced solely by huge top-line revenue if fulfillment eats ninety-five cents on every dollar unless your system creates a recurring membership, distribution habit, or switching cost that customers happily renew without friction. Conversely, high gross margins only remain durable when paired with real technical differentiation, customer trust, and disciplined reinvestment—never short-term hype.</p><p>Before copying any corporate playbook, examine all three lines of the filing: gross margin efficiency, fixed operating overhead, inventory turnover velocity, and how quickly incremental scale creates competitive pushback. This entire comparison used verified public financial filings strictly for educational study, never as investment advice. Now drop your verdict in the comments: if you were architecting a twenty-year business from scratch, would you choose Costco&#x27;s low-margin member trust armor or aim for high-margin technical lock-in?</p>  <div class="data-box">  <div class="data-kicker">STRATEGY DURABILITY SCORECARD</div>  <h3>Qualitative Stress-Test Framework</h3>  <table class="data-table"><thead><tr><th>Pillar</th><th>Score</th><th>Verdict</th></tr></thead>  <tbody><tr><td><strong>Recession Shield (Costco)</strong></td><td>9.3</td><td>Staple groceries hold steady in downturns.</td></tr><tr><td><strong>R&amp;D Firepower (Nvidia)</strong></td><td>9.6</td><td>74.9% gross profit funds next-gen chips.</td></tr><tr><td><strong>Switching Cost (Apple)</strong></td><td>9.5</td><td>Software + hardware ecosystem retains users.</td></tr><tr><td><strong>Price Armor (Costco)</strong></td><td>9.4</td><td>3.8% leaves zero room to undercut.</td></tr><tr><td><strong>Custom-Chip Risk (Nvidia)</strong></td><td>6.4</td><td>Cloud giants fund internal chip alternatives.</td></tr></tbody></table></div></section>
+    </article>
+
+    <section class="card">
+      <h2 class="section-title">Continue Exploring Hidden Price Tag Lab</h2>
+      <p class="sub">Access our curated SaaS research stack, free starter packs, playbooks, and custom B2B data-doc video services.</p>
+      <a class="sponsor-btn" style="background:#0071e3;" href="/shorts-studio-app/links/ch3/50-brand-playbooks/">Explore The Hidden Price Tag Playbook: 50 Iconic Brand Profit Engines &amp; Pricing Traps &rarr;</a>
+      <a class="sponsor-btn" href="/shorts-studio-app/links/ch3/">Open Hidden Price Tag Lab Resource Hub &rarr;</a>
+      <p class="disclosure">Disclosure: Some links above are affiliate links. Educational business analysis only, not personal financial advice. Partnerships: sfwongu0732@gmail.com</p>
+    </section>
+
+    <div class="foot">
+      <a href="/shorts-studio-app/articles/">&larr; All Research Articles</a> &middot;
+      <a href="/shorts-studio-app/links/">6-Channel Media Kit</a> &middot;
+      <a href="/shorts-studio-app/links/">Home</a>
+    </div>
+  </main>
+</body>
+</html>
