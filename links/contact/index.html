@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partnerships, Early Access &amp; B2B Booking Desk | Shorts Studio Network</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --soft: #f9fafb;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #0071e3;
+      --dark: #111827;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.06);
+      margin-bottom: 16px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: -0.02em; line-height: 1.25; }
+    .sub { margin: 0 0 16px; font-size: 14.5px; color: var(--muted); }
+    .social-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .social-btn:hover { background: #f3f4f6; }
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .offer-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      margin-bottom: 10px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .offer-btn:last-child { margin-bottom: 0; }
+    .offer-btn:hover { transform: translateY(-1px); border-color: #9ca3af; background: #fff; }
+    .offer-title { font-weight: 700; font-size: 15px; color: var(--text); }
+    .offer-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .offer-arrow {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .sponsor-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--dark);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .sponsor-btn:hover { background: #000; }
+    .disclosure {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .foot {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+    .foot a { color: var(--accent); }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .tier-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      background: var(--soft);
+    }
+    .tier-card.tier-highlight {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    .tier-card.tier-free {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+    .tier-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .tier-name { font-weight: 750; font-size: 15px; color: var(--text); }
+    .tier-price {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .tier-card.tier-free .tier-price { color: #047857; border-color: #a7f3d0; }
+    .tier-desc { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+    .tier-cta {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--dark);
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+    .tier-card.tier-highlight .tier-cta { background: var(--accent); }
+    .tier-card.tier-free .tier-cta { background: #059669; }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .top-nav a { color: var(--text); }
+    .top-nav a:hover { color: var(--accent); }
+    .article-wrap { max-width: 780px; margin: 0 auto; padding: 28px 18px 64px; }
+    .article-body p { margin: 0 0 14px; font-size: 15.5px; line-height: 1.72; color: #1f2937; }
+    .article-body h2 { margin: 26px 0 10px; font-size: 20px; letter-spacing: -0.02em; color: var(--text); }
+    .article-body h3 { margin: 18px 0 8px; font-size: 16px; color: var(--text); }
+    .data-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin: 16px 0 18px;
+    }
+    .data-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    .data-table th, .data-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .data-table th { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .eq-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      color: #0f172a;
+    }
+    .disclaimer-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 13px;
+      margin: 14px 0;
+    }
+    
+    .action-stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 12px 18px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      background: var(--accent); color: #ffffff; border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-primary:hover { background: #005bb5; }
+    .btn-green {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 12px 18px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      background: #059669; color: #ffffff; border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-green:hover { background: #047857; }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 12px 18px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      background: var(--soft); color: var(--text); border: 1px solid var(--border); cursor: pointer;
+    }
+    .btn-outline:hover { background: #f3f4f6; border-color: #9ca3af; }
+    .copy-box {
+      margin: 10px 0 0; padding: 13px 14px; border-radius: 12px;
+      background: var(--soft); border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
+      color: var(--text);
+    }
+    .copy-status {
+      margin-top: 10px; font-size: 13px; font-weight: 700; color: #059669; min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="top-nav">
+      <a id="back-hub-link" href="/shorts-studio-app/links/">&larr; All 6 Channels</a> &middot;
+      <a href="/shorts-studio-app/links/ch2/extreme-physics-notes/">Physics Reference Notes</a> &middot;
+      <a href="/shorts-studio-app/articles/">Research Articles</a> &middot;
+      <a href="/shorts-studio-app/links/">Home</a>
+    </nav>
+
+    <section class="card">
+      <div class="pill" id="inquiry-badge">Partnerships, Early Access &amp; Custom B2B Desk</div>
+      <h1 id="inquiry-heading">Direct Inquiry &amp; Booking Desk</h1>
+      <p class="sub" id="inquiry-sub">Choose your preferred way to reach our creator &amp; production desk — works in any browser even if no desktop mail app is configured.</p>
+
+      <div class="data-box" style="margin-top:12px;">
+        <div class="data-kicker">PRE-FILLED INQUIRY DETAILS</div>
+        <p style="margin:6px 0 4px;font-size:13.5px;"><strong>Direct Email:</strong> <code id="contact-email">sfwongu0732@gmail.com</code></p>
+        <p style="margin:0 0 8px;font-size:13.5px;"><strong>Subject:</strong> <span id="contact-subject">Partnership / Early Access / Custom B2B Inquiry — Shorts Studio Network</span></p>
+        <pre class="copy-box" id="contact-brief">Hi Shorts Studio Team,
+
+Channel / Topic: 
+Request Type (Sponsorship / Early Access / Custom B2B Video Sprint): 
+Timeline &amp; Goal: 
+
+Best regards,</pre>
+      </div>
+
+      <div class="action-stack">
+        <a class="btn-primary" id="btn-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sfwongu0732%40gmail.com&amp;su=Partnership+%2F+Early+Access+%2F+Custom+B2B+Inquiry+%E2%80%94+Shorts+Studio+Network&amp;body=Hi+Shorts+Studio+Team%2C%0A%0AChannel+%2F+Topic%3A+%0ARequest+Type+%28Sponsorship+%2F+Early+Access+%2F+Custom+B2B+Video+Sprint%29%3A+%0ATimeline+%26+Goal%3A+%0A%0ABest+regards%2C" target="_blank" rel="noopener">Open in Gmail Web &#8599;</a>
+        <button type="button" class="btn-green" id="btn-copy-all">Copy Email &amp; Pre-Filled Brief</button>
+        <a class="btn-outline" id="btn-mailto" href="mailto:sfwongu0732@gmail.com?subject=Partnership%20%2F%20Early%20Access%20%2F%20Custom%20B2B%20Inquiry%20%E2%80%94%20Shorts%20Studio%20Network&amp;body=Hi%20Shorts%20Studio%20Team%2C%0A%0AChannel%20%2F%20Topic%3A%20%0ARequest%20Type%20%28Sponsorship%20%2F%20Early%20Access%20%2F%20Custom%20B2B%20Video%20Sprint%29%3A%20%0ATimeline%20%26%20Goal%3A%20%0A%0ABest%20regards%2C">Open Default Mail App</a>
+      </div>
+      <div class="copy-status" id="copy-status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Typical Turnaround &amp; Scope</h2>
+      <p style="margin:0 0 8px;font-size:13.5px;"><strong>Early Access &amp; Digital Packs ($0+ / $9 / $29):</strong> Same-day reply with direct download or release-day early-bird link.</p>
+      <p style="margin:0 0 8px;font-size:13.5px;"><strong>Custom Data-Doc Video &amp; AI Workflow Sprints ($149–$399):</strong> 60s–3m motion-graphics science/business explainers or automated creator workflows, delivered with verified public-data citations.</p>
+      <p style="margin:0;font-size:13.5px;"><strong>Brand Sponsorships:</strong> Dedicated YouTube Shorts, 8–15 minute deep-dive integrations, and pinned resource-hub placements across our 6 vertical channels.</p>
+    </section>
+
+    <div class="foot">
+      <a href="/shorts-studio-app/links/">All 6 Creator Channels</a> &middot;
+      <a href="/shorts-studio-app/articles/">Research Articles</a> &middot;
+      <a href="/shorts-studio-app/links/ch2/extreme-physics-notes/">Physics Notes</a>
+    </div>
+  </main>
+
+  <script>
+  (function() {
+    var EMAIL = "sfwongu0732@gmail.com";
+    var PREFIX = "/shorts-studio-app";
+    var CH_NAMES = {"ch1": "極限宇宙實驗室", "ch2": "One Second Physics", "ch3": "Hidden Price Tag Lab", "ch4": "5-Second AI Test", "ch5": "Abyssal Survival", "ch6": "Lost Engineering Lab"};
+    var TIER_META = {
+      complete_pack: {
+        badge: "Early Access Reservation ($29 USD)",
+        heading: "Reserve Early-Bird Visual Compendium Access",
+        sub: "Send a 1-click early-access note via Gmail Web or copy the template below — we will reply as soon as the $29 pack opens.",
+        body: "Hi Shorts Studio Team,\n\nPlease reserve my early-bird spot for the $29 Visual Compendium.\nChannel: {CHANNEL}\nPreferred notification email: \n\nThanks!"
+      },
+      b2b_service: {
+        badge: "Custom B2B Data-Doc & AI Workflow Sprint ($149–$399)",
+        heading: "Book a Custom Data-Doc Video or AI Workflow Sprint",
+        sub: "Share your topic, target length (60s Short vs 3m Deep-Dive), and deadline using Gmail Web or by copying the brief below.",
+        body: "Hi Shorts Studio Team,\n\nI would like to book a Custom B2B Sprint ($149–$399) via {CHANNEL}.\n\n1. Deliverable (60s Data-Doc Explainer / 3m Motion-Graphics Video / AI Workflow Setup): \n2. Brand / Website: \n3. Target Timeline: \n4. Key Data Points or Reference Link: \n\nBest regards,"
+      },
+      sponsorship: {
+        badge: "Channel Sponsorship & Brand Integration",
+        heading: "Brand Sponsorship Inquiry",
+        sub: "Connect directly with our sponsorships desk for Shorts or 8–15 min long-form integrations.",
+        body: "Hi Shorts Studio Team,\n\nWe are interested in sponsoring {CHANNEL}.\n\nBrand / Product: \nFormat (Short / 8–15m Long-Form Integration / Resource Hub): \nTarget Launch Window: \n\nBest regards,"
+      },
+      network_sponsorship: {
+        badge: "6-Channel Network Sponsorship",
+        heading: "Multi-Channel Brand Partnership Inquiry",
+        sub: "Reach viewers across Space Physics, Business Case Studies, AI Tools, Deep Ocean, and Ancient Engineering.",
+        body: "Hi Shorts Studio Team,\n\nWe would like to discuss a multi-channel sponsorship across the Shorts Studio network.\n\nBrand / Product: \nTarget Channels: \nCampaign Window: \n\nBest regards,"
+      },
+      early_access: {
+        badge: "Launch Notification & Early Access",
+        heading: "Request Early Access Notification",
+        sub: "Drop a quick note via Gmail Web or copy the template below to get notified the moment checkout opens.",
+        body: "Hi Shorts Studio Team,\n\nPlease notify me as soon as this release opens on {CHANNEL}.\n\nThanks!"
+      },
+      editorial: {
+        badge: "Editorial & Research Desk",
+        heading: "Contact the Editorial & Research Desk",
+        sub: "Questions on citations, public filings, physics calculations, or syndication? Reach us directly below.",
+        body: "Hi Shorts Studio Editorial Team,\n\nArticle / Episode Reference: \nNote or Inquiry: \n\nBest regards,"
+      }
+    };
+
+    var qs = new URLSearchParams(window.location.search);
+    var ch = (qs.get("channel") || "").trim().toLowerCase();
+    var tier = (qs.get("tier") || "").trim().toLowerCase();
+    var rawSubj = (qs.get("subject") || "").trim();
+    var chName = CH_NAMES[ch] || "Shorts Studio 6-Channel Network";
+    var tm = TIER_META[tier] || null;
+
+    var subject = rawSubj || ("Inquiry — " + chName);
+    var body = tm ? tm.body.replace("{CHANNEL}", chName) : document.getElementById("contact-brief").textContent;
+
+    if (tm) {
+      document.getElementById("inquiry-badge").textContent = tm.badge + (CH_NAMES[ch] ? " · " + chName : "");
+      document.getElementById("inquiry-heading").textContent = tm.heading;
+      document.getElementById("inquiry-sub").textContent = tm.sub;
+    } else if (CH_NAMES[ch]) {
+      document.getElementById("inquiry-badge").textContent = "Direct Inquiry · " + chName;
+    }
+
+    document.getElementById("contact-subject").textContent = subject;
+    document.getElementById("contact-brief").textContent = body;
+
+    var gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1"
+      + "&to=" + encodeURIComponent(EMAIL)
+      + "&su=" + encodeURIComponent(subject)
+      + "&body=" + encodeURIComponent(body);
+    var mailtoUrl = "mailto:" + EMAIL
+      + "?subject=" + encodeURIComponent(subject)
+      + "&body=" + encodeURIComponent(body);
+
+    document.getElementById("btn-gmail").setAttribute("href", gmailUrl);
+    document.getElementById("btn-mailto").setAttribute("href", mailtoUrl);
+
+    if (CH_NAMES[ch]) {
+      var backEl = document.getElementById("back-hub-link");
+      backEl.setAttribute("href", PREFIX + "/links/" + ch + "/");
+      backEl.textContent = "\u2190 Back to " + chName + " Hub";
+    }
+
+    var copyBtn = document.getElementById("btn-copy-all");
+    var statusEl = document.getElementById("copy-status");
+    copyBtn.addEventListener("click", function() {
+      var payload = "To: " + EMAIL + "\nSubject: " + subject + "\n\n" + body;
+      function markCopied() {
+        statusEl.textContent = "Copied " + EMAIL + " and pre-filled brief to clipboard.";
+        copyBtn.textContent = "Copied!";
+        setTimeout(function() { copyBtn.textContent = "Copy Email & Pre-Filled Brief"; }, 2600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(payload).then(markCopied).catch(function() {
+          var ta = document.createElement("textarea");
+          ta.value = payload;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          markCopied();
+        });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = payload;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        markCopied();
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

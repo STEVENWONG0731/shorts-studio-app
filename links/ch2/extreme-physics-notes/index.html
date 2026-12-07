@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extreme Physics &amp; Orbital Compute Reference Notes | One Second Physics</title>
+  <meta name="description" content="Free companion equations, 4-world planetary survival telemetry matrices, and orbital AI data-center thermodynamics notes from One Second Physics." />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --soft: #f9fafb;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #0071e3;
+      --dark: #111827;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.06);
+      margin-bottom: 16px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: -0.02em; line-height: 1.25; }
+    .sub { margin: 0 0 16px; font-size: 14.5px; color: var(--muted); }
+    .social-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .social-btn:hover { background: #f3f4f6; }
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .offer-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      margin-bottom: 10px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .offer-btn:last-child { margin-bottom: 0; }
+    .offer-btn:hover { transform: translateY(-1px); border-color: #9ca3af; background: #fff; }
+    .offer-title { font-weight: 700; font-size: 15px; color: var(--text); }
+    .offer-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .offer-arrow {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .sponsor-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--dark);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .sponsor-btn:hover { background: #000; }
+    .disclosure {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .foot {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+    .foot a { color: var(--accent); }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .tier-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      background: var(--soft);
+    }
+    .tier-card.tier-highlight {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    .tier-card.tier-free {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+    .tier-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .tier-name { font-weight: 750; font-size: 15px; color: var(--text); }
+    .tier-price {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .tier-card.tier-free .tier-price { color: #047857; border-color: #a7f3d0; }
+    .tier-desc { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+    .tier-cta {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--dark);
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+    .tier-card.tier-highlight .tier-cta { background: var(--accent); }
+    .tier-card.tier-free .tier-cta { background: #059669; }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .top-nav a { color: var(--text); }
+    .top-nav a:hover { color: var(--accent); }
+    .article-wrap { max-width: 780px; margin: 0 auto; padding: 28px 18px 64px; }
+    .article-body p { margin: 0 0 14px; font-size: 15.5px; line-height: 1.72; color: #1f2937; }
+    .article-body h2 { margin: 26px 0 10px; font-size: 20px; letter-spacing: -0.02em; color: var(--text); }
+    .article-body h3 { margin: 18px 0 8px; font-size: 16px; color: var(--text); }
+    .data-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin: 16px 0 18px;
+    }
+    .data-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    .data-table th, .data-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .data-table th { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .eq-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      color: #0f172a;
+    }
+    .disclaimer-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 13px;
+      margin: 14px 0;
+    }
+    
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .action-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 15px; border-radius: 11px; font-size: 13px; font-weight: 700;
+      color: #ffffff; background: var(--accent); border: none; cursor: pointer;
+    }
+    .action-btn:hover { background: #005bb5; }
+    .action-btn.green { background: #059669; }
+    .action-btn.green:hover { background: #047857; }
+    .action-btn.dark { background: var(--dark); }
+    .action-btn.dark:hover { background: #000000; }
+    .action-btn.soft {
+      background: var(--soft); color: var(--text); border: 1px solid var(--border);
+    }
+    .action-btn.soft:hover { background: #f3f4f6; }
+    .verdict-pill {
+      display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; background: #fef2f2; color: #b91c1c; white-space: nowrap;
+    }
+    .copy-feedback { font-size: 12.5px; font-weight: 700; color: #059669; margin-top: 8px; min-height: 18px; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+      .card { box-shadow: none; border: 1px solid #d1d5db; break-inside: avoid; }
+      .article-wrap { max-width: 100%; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="article-wrap">
+    <nav class="top-nav no-print">
+      <a href="/shorts-studio-app/links/ch2/">&larr; One Second Physics Hub</a> &middot;
+      <a href="#free-starter">Free Reference Notes</a> &middot;
+      <a href="#complete-pack">$29 Visual Compendium</a> &middot;
+      <a href="#b2b-sprint">$149–$399 B2B Sprint</a> &middot;
+      <a href="/shorts-studio-app/articles/">Research Articles</a>
+    </nav>
+
+    <section class="card">
+      <div class="pill">One Second Physics &middot; Official Companion Reference Pack &middot; $0+ Free</div>
+      <h1 style="font-size:27px;">Extreme Physics &amp; Orbital Compute Reference Notes</h1>
+      <p class="sub">Companion equations, planetary survival telemetry tables, and space data-center thermodynamics from our <em>1 Second On...</em> and <em>Orbital AI</em> deep-dive documentaries — readable instantly online or printable as a clean PDF handout.</p>
+      <div class="btn-row no-print">
+        <button type="button" class="action-btn green" onclick="window.print()">Print / Save Free Notes as PDF</button>
+        <a class="action-btn soft" href="/shorts-studio-app/articles/lf002-extreme-worlds/">Read 4 Lethal Worlds Deep Dive &rarr;</a>
+        <a class="action-btn soft" href="/shorts-studio-app/articles/lf001-orbital-supercomputers/">Read Orbital AI Physics Trap &rarr;</a>
+        <a class="action-btn dark" href="https://www.youtube.com/watch?v=yxfu2lVSZ5k" target="_blank" rel="noopener">Watch LF002 Documentary &#8599;</a>
+      </div>
+    </section>
+
+    <section class="card" id="free-starter">
+      <div class="pill" style="background:#ecfdf5;color:#047857;">FREE STARTER PACK &middot; $0 INSTANT ACCESS</div>
+      <h2 style="margin:0 0 10px;font-size:21px;">Part 1 &mdash; Core Companion Equations</h2>
+
+      <div class="data-box">
+        <div class="data-kicker">EQUATION 01 &middot; ORBITAL AI HEAT REJECTION (STEFAN-BOLTZMANN LAW)</div>
+        <div class="eq-box">P_rad = &epsilon; &middot; &sigma; &middot; A &middot; T&sup4; &nbsp;&nbsp;(&sigma; = 5.670374 &times; 10&#x207B;&sup8; W&middot;m&#x207B;&sup2;&middot;K&#x207B;&sup4;)</div>
+        <p class="sub" style="margin:8px 0 0;">In hard vacuum there is zero air convection and zero evaporative water cooling. Rejecting megawatts of GPU waste heat at safe silicon temperatures (~330–350 K) demands football-field-scale radiator wings vulnerable to micrometeoroid puncture.</p>
+      </div>
+
+      <div class="data-box">
+        <div class="data-kicker">EQUATION 02 &middot; HYPERVELOCITY RING IMPACT KINETICS</div>
+        <div class="eq-box">E_k = &frac12; &middot; m &middot; v&sup2; &nbsp;&nbsp;(at v = 20 km/s &rarr; 200 MJ/kg &asymp; 48&times; TNT)</div>
+        <p class="sub" style="margin:8px 0 0;">Inside Saturn&apos;s main rings, water-ice particles orbit at 15–22 km/s. Even millimeter-scale grains carry hypervelocity shock energy capable of vaporizing thin aluminum shielding on contact.</p>
+      </div>
+
+      <div class="data-box">
+        <div class="data-kicker">EQUATION 03 &middot; EXTREME SURFACE GRAVITY &amp; TIDAL GRADIENT</div>
+        <div class="eq-box">g = G &middot; M / R&sup2; &nbsp;&nbsp;|&nbsp;&nbsp; &Delta;a &asymp; 2 &middot; G &middot; M &middot; L / R&sup3;</div>
+        <p class="sub" style="margin:8px 0 0;">Compressing ~1.4 solar masses into a 20 km neutron star drives surface gravity to ~2 &times; 10&sup1;&sup1; g. Across a 1.8 m human frame, the head-to-foot tidal gradient shreds chemical and atomic bonds in microseconds.</p>
+      </div>
+
+      <h2 style="margin:24px 0 10px;font-size:21px;">Part 2 &mdash; 4-World Planetary Telemetry &amp; Survival Matrix (LF002)</h2>
+      <div class="data-box">
+        <div class="data-kicker">VERIFIED PLANETARY BENCHMARKS</div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Environment</th><th>Thermal / Pressure Load</th><th>Primary Kill Mechanism</th><th>Unshielded Verdict</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Venus Surface</strong></td>
+              <td>465&deg;C &middot; 92 bar CO&#8322; + H&#8322;SO&#8324;</td>
+              <td>Crushing deep-ocean pressure (900m equivalent) + instant thermal collapse</td>
+              <td><span class="verdict-pill">&lt; 1 second</span></td>
+            </tr>
+            <tr>
+              <td><strong>Saturn&apos;s Rings</strong></td>
+              <td>&minus;185&deg;C &middot; Vacuum &middot; 15–22 km/s ice</td>
+              <td>Hypervelocity orbital ice shrapnel + vacuum ebullism</td>
+              <td><span class="verdict-pill">Immediate perforation</span></td>
+            </tr>
+            <tr>
+              <td><strong>X-Class Solar Flare</strong></td>
+              <td>10–15 million K plasma + hard X-rays</td>
+              <td>Extreme ionizing radiation burst + coronal plasma flash ablation</td>
+              <td><span class="verdict-pill">Instant vaporization</span></td>
+            </tr>
+            <tr>
+              <td><strong>Neutron Star Crust</strong></td>
+              <td>~2 &times; 10&sup1;&sup1; g &middot; 10&sup8;–10&sup1;&sup1; T magnetic field</td>
+              <td>Relativistic gravitational crush + magnetic electron distortion</td>
+              <td><span class="verdict-pill">Microseconds</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 style="margin:24px 0 10px;font-size:21px;">Part 3 &mdash; Orbital vs. Terrestrial AI Compute Benchmarks (LF001)</h2>
+      <div class="data-box">
+        <div class="data-kicker">THERMODYNAMIC &amp; ENGINEERING COMPARISON</div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Engineering Factor</th><th>Earth AI Data Center</th><th>Low-Earth-Orbit AI Cluster</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Waste Heat Rejection</strong></td>
+              <td>Liquid-to-air / evaporative cooling towers (compact footprint)</td>
+              <td>Infrared radiation only (P = &epsilon;&sigma;AT&sup4; &rarr; massive vulnerable radiator area)</td>
+            </tr>
+            <tr>
+              <td><strong>Power Input</strong></td>
+              <td>Grid + dedicated utility interconnects (24/7 dispatchable)</td>
+              <td>1,361 W/m&sup2; solar flux minus eclipse batteries &amp; PV cell degradation</td>
+            </tr>
+            <tr>
+              <td><strong>Radiation &amp; Bit Flips</strong></td>
+              <td>Atmosphere + magnetosphere shielding; standard ECC RAM</td>
+              <td>Single-Event Upsets (SEUs) require heavy rad-hard shielding &amp; redundancy</td>
+            </tr>
+            <tr>
+              <td><strong>GPU Refresh Cycle</strong></td>
+              <td>18–24 month rack swap with technician on-site in minutes</td>
+              <td>Multi-million-dollar launch mass penalty; unserviceable failed nodes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="complete-pack" style="background:#eff6ff;border-color:#93c5fd;">
+      <div class="tier-head">
+        <div class="tier-name" style="font-size:18px;">Complete Space &amp; Extreme Physics Visual Compendium</div>
+        <span class="tier-price">$29 USD</span>
+      </div>
+      <p class="sub" style="margin-bottom:10px;">Full high-resolution physics equation poster sheets, expanded solar-system &amp; exoplanet survival matrices, and 1080p clean infographic packs built for STEM educators, students, and science creators.</p>
+      <ul style="margin:0 0 12px;padding-left:20px;font-size:13.5px;color:#1f2937;line-height:1.65;">
+        <li><strong>Module 1:</strong> Print-ready high-resolution Equation Reference Sheets (Astrophysics, Thermodynamics, Orbital Mechanics)</li>
+        <li><strong>Module 2:</strong> 25-World Planetary &amp; Exoplanet Survival Telemetry Matrix (CSV + Searchable PDF)</li>
+        <li><strong>Module 3:</strong> 1080p Clean STEM Classroom &amp; Creator Infographic Slides (Zero Watermarks)</li>
+        <li><strong>Module 4:</strong> Lifetime v2 Additions from Every Upcoming <em>One Second Physics</em> Documentary</li>
+      </ul>
+      <div class="btn-row no-print">
+        <a class="action-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sfwongu0732%40gmail.com&amp;su=Early+Access+Request+%E2%80%94+Complete+Space+%26+Extreme+Physics+Visual+Compendium+%28%2429+USD%29&amp;body=Hi+One+Second+Physics+Team%2C%0A%0APlease+reserve+my+early-bird+access+to+the+Complete+Space+%26+Extreme+Physics+Visual+Compendium+%28%2429+USD%29.%0ARole+%28STEM+Educator+%2F+Student+%2F+Science+Creator%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener">Reserve $29 Early-Bird Access (Gmail Web &#8599;)</a>
+        <a class="action-btn dark" href="/shorts-studio-app/links/contact/?channel=ch2&amp;tier=complete_pack&amp;subject=Early+Access+Request+%E2%80%94+Complete+Space+%26+Extreme+Physics+Visual+Compendium+%28%2429+USD%29">Open Early-Access Request Desk &rarr;</a>
+        <button type="button" class="action-btn soft copy-tpl-btn" data-copy-target="compendium">Copy Request Email</button>
+      </div>
+      <div class="copy-feedback no-print" id="fb-compendium" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="b2b-sprint">
+      <div class="tier-head">
+        <div class="tier-name" style="font-size:18px;">Custom Data-Doc Science Explainer Video &amp; AI Workflow (B2B)</div>
+        <span class="tier-price">$149–$399 USD</span>
+      </div>
+      <p class="sub" style="margin-bottom:10px;">Done-for-you 60s–3m data-driven motion-graphics explainer video or automated scientific visual pipeline tailored for STEM organizations, ed-tech startups, and deep-tech brands.</p>
+      <table class="data-table" style="margin-bottom:12px;">
+        <thead>
+          <tr><th>Tier</th><th>Deliverables</th><th>Price</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Starter Sprint</strong></td>
+            <td>60-second 1080p data-driven science explainer video (custom charts, equations, voiceover &amp; subtitles)</td>
+            <td><strong>$149 USD</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Full Deep-Dive / Pipeline</strong></td>
+            <td>3-minute multi-chapter motion-graphics documentary OR turnkey automated data-doc production workflow</td>
+            <td><strong>$399 USD</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="btn-row no-print">
+        <a class="action-btn dark" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sfwongu0732%40gmail.com&amp;su=B2B+Service+Inquiry+%E2%80%94+Custom+Data-Doc+Science+Explainer+Video+%26+AI+Workflow+%28One+Second+Physics%29&amp;body=Hi+One+Second+Physics+Team%2C%0A%0AI+would+like+to+book+a+Custom+Data-Doc+Science+Explainer+Video+or+AI+Visual+Workflow+Sprint+%28%24149%E2%80%93%24399+USD%29.%0A%0A1.+Package+%28%24149+60s+Sprint+%2F+%24399+3-Min+Deep+Dive+or+Workflow%29%3A+%0A2.+Organization+%2F+Brand%3A+%0A3.+Topic+%26+Reference+Paper+%2F+Dataset%3A+%0A4.+Target+Delivery+Window%3A+%0A%0ABest+regards%2C" target="_blank" rel="noopener">Book Custom B2B Sprint (Gmail Web &#8599;)</a>
+        <a class="action-btn" href="/shorts-studio-app/links/contact/?channel=ch2&amp;tier=b2b_service&amp;subject=B2B+Service+Inquiry+%E2%80%94+Custom+Data-Doc+Science+Explainer+Video+%26+AI+Workflow+%28One+Second+Physics%29">Open B2B Project Brief Desk &rarr;</a>
+        <button type="button" class="action-btn soft copy-tpl-btn" data-copy-target="b2b">Copy B2B Brief &amp; Email</button>
+      </div>
+      <div class="copy-feedback no-print" id="fb-b2b" aria-live="polite"></div>
+    </section>
+
+    <div class="foot no-print">
+      <a href="/shorts-studio-app/links/ch2/">&larr; Back to One Second Physics Channel Hub</a> &middot;
+      <a href="/shorts-studio-app/links/">All 6 Channels</a> &middot;
+      <a href="/shorts-studio-app/articles/">Research Articles</a> &middot;
+      <a href="/shorts-studio-app/links/contact/?channel=ch2">Contact Desk</a>
+    </div>
+  </main>
+
+  <script>
+  (function() {
+    var TEMPLATES = {
+      compendium: "To: sfwongu0732@gmail.com\nSubject: Early Access Request — Complete Space & Extreme Physics Visual Compendium ($29 USD)\n\n" + "Hi One Second Physics Team,\n\nPlease reserve my early-bird access to the Complete Space & Extreme Physics Visual Compendium ($29 USD).\nRole (STEM Educator / Student / Science Creator): \n\nThanks!",
+      b2b: "To: sfwongu0732@gmail.com\nSubject: B2B Service Inquiry — Custom Data-Doc Science Explainer Video & AI Workflow (One Second Physics)\n\n" + "Hi One Second Physics Team,\n\nI would like to book a Custom Data-Doc Science Explainer Video or AI Visual Workflow Sprint ($149\u2013$399 USD).\n\n1. Package ($149 60s Sprint / $399 3-Min Deep Dive or Workflow): \n2. Organization / Brand: \n3. Topic & Reference Paper / Dataset: \n4. Target Delivery Window: \n\nBest regards,"
+    };
+    document.querySelectorAll(".copy-tpl-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var key = btn.getAttribute("data-copy-target");
+        var txt = TEMPLATES[key] || "sfwongu0732@gmail.com";
+        var fb = document.getElementById("fb-" + key);
+        function done() {
+          if (fb) fb.textContent = "Copied sfwongu0732@gmail.com and pre-filled message to clipboard.";
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done).catch(function() {
+            var ta = document.createElement("textarea");
+            ta.value = txt; document.body.appendChild(ta); ta.select();
+            document.execCommand("copy"); document.body.removeChild(ta); done();
+          });
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = txt; document.body.appendChild(ta); ta.select();
+          document.execCommand("copy"); document.body.removeChild(ta); done();
+        }
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
