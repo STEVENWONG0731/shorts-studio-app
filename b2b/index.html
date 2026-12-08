@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>B2B Data-Doc Video &amp; Automation Pipeline Studio | Apex Data &amp; Visual Lab</title>
+  <meta name="description" content="Productized 1080p dark-mode financial &amp; scientific motion-graphics explainers ($149 pilot, $499 turnkey, $799 creator pipeline sprint) with 5-business-day SLA and full source ownership." />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162036;
+      --border: #24324d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #0e2442 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 24px 18px 68px; }
+    .top-nav {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; border-radius: 16px; background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border); margin-bottom: 18px; font-size: 13px; color: var(--muted);
+    }
+    .top-nav-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .top-nav a:hover { color: var(--cyan); }
+    .brand-mark { font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 28px 24px; margin-bottom: 18px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px; padding: 4px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.32);
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 38px); line-height: 1.18; letter-spacing: -0.03em; }
+    h2 { margin: 0 0 10px; font-size: 20px; letter-spacing: -0.02em; }
+    .sub { margin: 0 0 16px; font-size: 15px; color: var(--muted); max-width: 760px; }
+    .sla-grid { display: flex; flex-wrap: wrap; gap: 9px; margin: 14px 0 20px; }
+    .sla-badge {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 12px 18px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-cyan { background: var(--cyan); color: #04121f; }
+    .btn-cyan:hover { background: #7dd3fc; }
+    .btn-emerald { background: var(--emerald); color: #032218; }
+    .btn-emerald:hover { background: #34d399; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--cyan); }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
+    .filter-btn {
+      padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+    }
+    .filter-btn.is-active { background: rgba(56, 189, 248, 0.16); color: var(--cyan); border-color: var(--cyan); }
+    .reel-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
+    }
+    .reel-card {
+      margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+      background: #060911;
+    }
+    .reel-card.is-hidden { display: none; }
+    .reel-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .reel-card figcaption {
+      padding: 10px 12px; font-size: 12.5px; font-weight: 600; color: #e2e8f0;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .reel-tag {
+      font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cyan); font-weight: 800;
+    }
+    .pkg-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 14px;
+    }
+    .pkg-card {
+      border: 1px solid var(--border); border-radius: 18px; padding: 20px 18px; background: var(--surface-2);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .pkg-card.featured { border-color: var(--cyan); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25); }
+    .pkg-price { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
+    .pkg-sub { font-size: 12.5px; color: var(--muted); }
+    .pkg-list { margin: 0; padding-left: 18px; font-size: 13px; color: #cbd5e1; line-height: 1.65; }
+    .step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0 16px; }
+    .step-box { padding: 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); }
+    .step-num { font-size: 11px; font-weight: 800; color: var(--cyan); letter-spacing: 0.08em; }
+    details {
+      border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; background: var(--surface-2);
+      margin-bottom: 10px;
+    }
+    summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+    details p { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
+    .builder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    label.fld { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; font-weight: 700; color: #cbd5e1; }
+    select, input {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #090f1d; color: var(--text); font-size: 13.5px; font-family: inherit;
+    }
+    pre.brief-box {
+      margin: 10px 0 14px; padding: 14px; border-radius: 14px; border: 1px solid var(--border);
+      background: #060a14; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
+    }
+    .status-msg { margin-top: 10px; font-size: 13px; font-weight: 700; color: #6ee7b7; min-height: 20px; }
+    .foot { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 18px; }
+    .foot a:hover { color: var(--cyan); }
+  </style>
+</head>
+<body>
+  <main class="wrap" id="top">
+    <nav class="top-nav">
+      <a class="brand-mark" href="#top">Apex Data &amp; Visual Lab &middot; B2B Studio</a>
+      <div class="top-nav-links">
+        <a href="#showreel">Showreel (6)</a>
+        <a href="#packages">Pricing ($149–$799)</a>
+        <a href="#process">Process &amp; FAQ</a>
+        <a href="#book">Book Sprint</a>
+        <a href="/shorts-studio-app/links/">6-Channel Media Kit</a>
+        <a href="/shorts-studio-app/">Home</a>
+      </div>
+    </nav>
+
+    <section class="panel">
+      <div class="kicker">Productized B2B Motion-Data Studio &middot; Zero Agency Bloat</div>
+      <h1>Dark-Mode Data-Doc Explainers &amp; Automated Video Pipelines</h1>
+      <p class="sub">Built for Fintech, B2B SaaS, Deep-Tech &amp; Research Teams that normally face $2,000–$6,000 agency quotes and 6-week waits. Get audited public-data animations, clean source assets, and deterministic rendering in <strong>5 business days</strong>.</p>
+      <div class="sla-grid">
+        <span class="sla-badge">5-Business-Day Delivery SLA</span>
+        <span class="sla-badge">2 Structured Revision Rounds</span>
+        <span class="sla-badge">Source HTML/Code/Assets Included</span>
+        <span class="sla-badge">Audited Citations &amp; Educational Guardrails</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-cyan" href="#book">Configure Scope &amp; Book Sprint &rarr;</a>
+        <a class="btn btn-ghost" href="#showreel">Inspect 6 Live Motion Frames</a>
+        <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=VqnEDVk88gQ" target="_blank" rel="noopener">Watch LF003 SEC Explainer &#8599;</a>
+      </div>
+    </section>
+
+    <section class="panel" id="showreel">
+      <h2>Verified 1080p24 Dark-Mode Showreel &amp; Live Benchmarks</h2>
+      <p class="sub" style="margin-bottom:8px;">Real frames rendered directly by our deterministic chart &amp; telemetry pipeline — zero generic stock templates. Watch full episodes: <a href="https://www.youtube.com/watch?v=yxfu2lVSZ5k" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:700;">LF002 Astrophysics (yxfu2lVSZ5k) &#8599;</a> &middot; <a href="https://www.youtube.com/watch?v=VqnEDVk88gQ" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:700;">LF003 Audited SEC Math (VqnEDVk88gQ) &#8599;</a>.</p>
+      <div class="filter-row" role="group" aria-label="Showreel category filter">
+        <button type="button" class="filter-btn is-active" data-filter="all">All Frames (6)</button>
+        <button type="button" class="filter-btn" data-filter="finance">SEC &amp; Financial Data-Viz (3)</button>
+        <button type="button" class="filter-btn" data-filter="science">Science &amp; Physics Telemetry (3)</button>
+      </div>
+      <div class="reel-grid">
+        <figure class="reel-card" data-cat="finance">  <img src="/shorts-studio-app/links/contact/assets/frame_01.jpg" alt="Financial Data-Viz · Where Every $100 Bill Goes — Audited SEC Waterfall" loading="lazy" />  <figcaption><span class="reel-tag">SEC & Finance</span>Financial Data-Viz · Where Every $100 Bill Goes — Audited SEC Waterfall</figcaption></figure><figure class="reel-card" data-cat="science">  <img src="/shorts-studio-app/links/contact/assets/frame_02.jpg" alt="Science Telemetry · Venus 60 km Atmospheric Descent Profile" loading="lazy" />  <figcaption><span class="reel-tag">STEM & Telemetry</span>Science Telemetry · Venus 60 km Atmospheric Descent Profile</figcaption></figure><figure class="reel-card" data-cat="finance">  <img src="/shorts-studio-app/links/contact/assets/frame_03.jpg" alt="Margin Benchmark · Costco 3.8% vs. Apple 33.0% vs. Nvidia 66.1%" loading="lazy" />  <figcaption><span class="reel-tag">SEC & Finance</span>Margin Benchmark · Costco 3.8% vs. Apple 33.0% vs. Nvidia 66.1%</figcaption></figure><figure class="reel-card" data-cat="science">  <img src="/shorts-studio-app/links/contact/assets/frame_04.jpg" alt="Physics Explainer · Kinetic Energy Equation Motion Graphic" loading="lazy" />  <figcaption><span class="reel-tag">STEM & Telemetry</span>Physics Explainer · Kinetic Energy Equation Motion Graphic</figcaption></figure><figure class="reel-card" data-cat="finance">  <img src="/shorts-studio-app/links/contact/assets/frame_05.jpg" alt="Time-Series Chart · 4-Year Public Filing Growth Trajectory (FY23–FY26)" loading="lazy" />  <figcaption><span class="reel-tag">SEC & Finance</span>Time-Series Chart · 4-Year Public Filing Growth Trajectory (FY23–FY26)</figcaption></figure><figure class="reel-card" data-cat="science">  <img src="/shorts-studio-app/links/contact/assets/frame_06.jpg" alt="Executive Scorecard · 4-World Planetary Survival &amp; Probe Scorecard" loading="lazy" />  <figcaption><span class="reel-tag">STEM & Telemetry</span>Executive Scorecard · 4-World Planetary Survival &amp; Probe Scorecard</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="panel" id="packages">
+      <h2>Productized B2B Packages (Fixed Scope &middot; Zero Hidden Fees)</h2>
+      <p class="sub">Direct USD SWIFT Wire to our Macau studio bank account (zero intermediary friction) or instant invoice/pilot link.</p>
+      <div class="pkg-grid">
+        <article class="pkg-card">
+          <div>
+            <div class="kicker" style="margin-bottom:8px;">LOW-RISK TEST PILOT</div>
+            <div class="pkg-price">$149 <span class="pkg-sub">USD</span></div>
+            <h3 style="margin:4px 0 8px;font-size:16px;">15s Animated Chart Pilot</h3>
+            <ul class="pkg-list">
+              <li>1 bespoke 1080p dark-mode chart scene from your SEC filing, CSV, or benchmark</li>
+              <li>48–72 hour delivery with clean MP4 + source assets</li>
+              <li>100% of $149 credited if upgraded to Turnkey or Pipeline Sprint</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-ghost select-pkg-btn" data-pkg="$149 15s Animated Chart Pilot">Select $149 Pilot &rarr;</button>
+        </article>
+
+        <article class="pkg-card featured">
+          <div>
+            <div class="kicker" style="margin-bottom:8px;">MOST POPULAR FLAGSHIP</div>
+            <div class="pkg-price">$499 <span class="pkg-sub">USD</span></div>
+            <h3 style="margin:4px 0 8px;font-size:16px;">Turnkey 60s Data-Doc Explainer</h3>
+            <ul class="pkg-list">
+              <li>Full 60s 1080p24 dark-mode motion explainer (script + verified data citations)</li>
+              <li>Studio voiceover, synced .srt captions &amp; social cutdown ready for LinkedIn/YouTube</li>
+              <li><strong>5-business-day SLA</strong> + 2 structured revision rounds + editable chart templates</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-cyan select-pkg-btn" data-pkg="$499 Turnkey 60s Audited Data-Doc Explainer">Select $499 Turnkey &rarr;</button>
+        </article>
+
+        <article class="pkg-card">
+          <div>
+            <div class="kicker" style="margin-bottom:8px;">INTERNAL FACTORY SETUP</div>
+            <div class="pkg-price">$799 <span class="pkg-sub">USD</span></div>
+            <h3 style="margin:4px 0 8px;font-size:16px;">Turnkey Creator / Brand Video Pipeline</h3>
+            <ul class="pkg-list">
+              <li>Custom deployment of our deterministic chart renderer, pacing validator &amp; QA gate</li>
+              <li>Brand color/font lock + CSV/yfinance data adapter + repeatable CLI workflow</li>
+              <li>1-on-1 handover guide + 14-day async engineering support</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-emerald select-pkg-btn" data-pkg="$799 Turnkey Creator / Brand AI Video Pipeline">Select $799 Pipeline &rarr;</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="process">
+      <h2>How Delivery Works &amp; Buyer FAQ</h2>
+      <div class="step-grid">
+        <div class="step-box"><div class="step-num">STEP 01 · DAY 1</div><strong>Data &amp; Brief Audit</strong><p class="pkg-sub" style="margin:6px 0 0;">Send your metric table, filing URL, or topic. We verify every number before animating.</p></div>
+        <div class="step-box"><div class="step-num">STEP 02 · DAY 2</div><strong>Script &amp; Visual Spec</strong><p class="pkg-sub" style="margin:6px 0 0;">Approve the exact voiceover copy and chart layout before rendering starts.</p></div>
+        <div class="step-box"><div class="step-num">STEP 03 · DAY 3–4</div><strong>1080p Render &amp; QA</strong><p class="pkg-sub" style="margin:6px 0 0;">Automated pacing, typography, and visual QA review across every frame.</p></div>
+        <div class="step-box"><div class="step-num">STEP 04 · DAY 5</div><strong>Final + Source Handover</strong><p class="pkg-sub" style="margin:6px 0 0;">Receive master MP4, captions, and editable source files after up to 2 revisions.</p></div>
+      </div>
+
+      <details>
+        <summary>Do we own the source templates when numbers or pricing change next quarter?</summary>
+        <p>Yes. Every B2B package ships your finished 1080p MP4 plus the clean chart/scene source files so your team never gets locked into an agency retainer just to update one metric.</p>
+      </details>
+      <details>
+        <summary>How does payment work for international companies?</summary>
+        <p>Standard invoicing supports USD SWIFT Wire directly to our Macau studio bank account (with 50% kickoff / 50% final delivery on $499–$799 sprints) or a direct $149 pilot link.</p>
+      </details>
+      <details>
+        <summary>Can fintech or regulated teams require an explicit educational/compliance review step?</summary>
+        <p>Yes. Step 02 locks exact copy and SEC/public-data citations in writing prior to rendering, keeping claims strictly educational and verifiable.</p>
+      </details>
+    </section>
+
+    <section class="panel" id="book">
+      <h2>Build Your Project Brief &amp; Send in 1 Click</h2>
+      <p class="sub" style="margin-bottom:14px;">Direct Studio Desk: <code>sfwongu0732@gmail.com</code> &middot; Opens directly in Gmail Web or copies cleanly to your clipboard.</p>
+      <div class="builder-grid">
+        <label class="fld">
+          Package Scope
+          <select id="b2b-pkg">
+            <option value="$499 Turnkey 60s Audited Data-Doc Explainer" selected>$499 Turnkey 60s Data-Doc Explainer</option>
+            <option value="$149 15s Animated Chart Pilot">$149 15s Animated Chart Pilot</option>
+            <option value="$799 Turnkey Creator / Brand AI Video Pipeline">$799 Turnkey AI Video Pipeline Sprint</option>
+            <option value="Multi-Channel Network Sponsorship">Multi-Channel Sponsorship (6 Channels)</option>
+          </select>
+        </label>
+        <label class="fld">
+          Industry Vertical
+          <select id="b2b-vert">
+            <option value="Fintech / SEC Financial Data">Fintech / SEC Financial Data</option>
+            <option value="B2B SaaS / AI Product">B2B SaaS / AI Product</option>
+            <option value="STEM / EdTech / Research">STEM / EdTech / Research</option>
+            <option value="Creator / Media Network">Creator / Media Network</option>
+          </select>
+        </label>
+        <label class="fld">
+          Company / Dataset / Filing URL (optional)
+          <input id="b2b-url" type="text" placeholder="https://yourcompany.com or ticker/dataset" />
+        </label>
+      </div>
+      <pre class="brief-box" id="b2b-brief">Hi Apex Data &amp; Visual Lab B2B Team,
+
+Selected Package: $499 Turnkey 60s Audited Data-Doc Explainer
+Industry Vertical: Fintech / SEC Financial Data
+Company / Product / Dataset URL: 
+Target Launch Window (standard 5-business-day SLA): 
+Notes on Compliance / Source-File Handover: 
+
+Best regards,</pre>
+      <div class="btn-row">
+        <a class="btn btn-cyan" id="b2b-gmail-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sfwongu0732%40gmail.com&amp;su=B2B+Studio+Inquiry+%E2%80%94+%24499+Turnkey+60s+Data-Doc+Explainer+%285-Business-Day+SLA%29&amp;body=Hi+Apex+Data+%26+Visual+Lab+B2B+Team%2C%0A%0ASelected+Package%3A+%24499+Turnkey+60s+Audited+Data-Doc+Explainer%0AIndustry+Vertical%3A+Fintech+%2F+SEC+Financial+Data%0ACompany+%2F+Product+%2F+Dataset+URL%3A+%0ATarget+Launch+Window+%28standard+5-business-day+SLA%29%3A+%0ANotes+on+Compliance+%2F+Source-File+Handover%3A+%0A%0ABest+regards%2C" target="_blank" rel="noopener">Open Pre-Filled Brief in Gmail Web &#8599;</a>
+        <button type="button" class="btn btn-emerald" id="b2b-copy-btn">Copy Email &amp; Scope Brief</button>
+        <a class="btn btn-ghost" href="/shorts-studio-app/links/contact/?tier=b2b_service&amp;subject=B2B+Data-Doc+%2F+Pipeline+Sprint+Inquiry+%E2%80%94+Apex+Data+%26+Visual+Studio">Standard Contact Desk &rarr;</a>
+      </div>
+      <div class="status-msg" id="b2b-copy-status" aria-live="polite"></div>
+    </section>
+
+    <footer class="foot">
+      <a href="/shorts-studio-app/">Home</a> &middot;
+      <a href="/shorts-studio-app/links/">6-Channel Media Kit</a> &middot;
+      <a href="/shorts-studio-app/articles/">Research Articles</a> &middot;
+      <a href="/shorts-studio-app/links/contact/?tier=b2b_service&amp;subject=B2B+Data-Doc+%2F+Pipeline+Sprint+Inquiry+%E2%80%94+Apex+Data+%26+Visual+Studio">Contact Desk (sfwongu0732@gmail.com)</a>
+    </footer>
+  </main>
+
+  <script>
+  (function() {
+    var EMAIL = "sfwongu0732@gmail.com";
+    var BRAND = "Apex Data & Visual Lab";
+    var filterBtns = document.querySelectorAll(".filter-btn");
+    var reelCards = document.querySelectorAll(".reel-card");
+    filterBtns.forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var f = btn.getAttribute("data-filter") || "all";
+        filterBtns.forEach(function(b) { b.classList.toggle("is-active", b === btn); });
+        reelCards.forEach(function(card) {
+          var cat = card.getAttribute("data-cat") || "";
+          card.classList.toggle("is-hidden", f !== "all" && cat !== f);
+        });
+      });
+    });
+
+    var pkgEl = document.getElementById("b2b-pkg");
+    var vertEl = document.getElementById("b2b-vert");
+    var urlEl = document.getElementById("b2b-url");
+    var briefEl = document.getElementById("b2b-brief");
+    var gmailEl = document.getElementById("b2b-gmail-btn");
+    var copyBtn = document.getElementById("b2b-copy-btn");
+    var statusEl = document.getElementById("b2b-copy-status");
+
+    function syncBrief() {
+      var pkg = pkgEl.value;
+      var vert = vertEl.value;
+      var ref = (urlEl.value || "").trim();
+      var subj = "B2B Studio Inquiry — " + pkg + " (" + vert + ")";
+      var body = "Hi " + BRAND + " B2B Team,\n\n"
+        + "Selected Package: " + pkg + "\n"
+        + "Industry Vertical: " + vert + "\n"
+        + "Company / Product / Dataset URL: " + (ref || "(will share in thread)") + "\n"
+        + "Target Launch Window (standard 5-business-day SLA): \n"
+        + "Notes on Compliance / Source-File Handover: \n\nBest regards,";
+      briefEl.textContent = body;
+      gmailEl.setAttribute(
+        "href",
+        "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(EMAIL)
+        + "&su=" + encodeURIComponent(subj)
+        + "&body=" + encodeURIComponent(body)
+      );
+      return "To: " + EMAIL + "\nSubject: " + subj + "\n\n" + body;
+    }
+
+    document.querySelectorAll(".select-pkg-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var target = btn.getAttribute("data-pkg") || "";
+        for (var i = 0; i < pkgEl.options.length; i++) {
+          if (pkgEl.options[i].value === target) {
+            pkgEl.selectedIndex = i;
+            break;
+          }
+        }
+        syncBrief();
+        document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    [pkgEl, vertEl, urlEl].forEach(function(el) {
+      el.addEventListener("input", syncBrief);
+      el.addEventListener("change", syncBrief);
+    });
+
+    copyBtn.addEventListener("click", function() {
+      var payload = syncBrief();
+      function markCopied() {
+        statusEl.textContent = "Copied " + EMAIL + " and pre-filled scope brief to clipboard.";
+        copyBtn.textContent = "Copied Brief!";
+        setTimeout(function() { copyBtn.textContent = "Copy Email & Scope Brief"; }, 2600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(payload).then(markCopied).catch(function() {
+          var ta = document.createElement("textarea");
+          ta.value = payload; document.body.appendChild(ta); ta.select();
+          document.execCommand("copy"); document.body.removeChild(ta); markCopied();
+        });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = payload; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta); markCopied();
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
