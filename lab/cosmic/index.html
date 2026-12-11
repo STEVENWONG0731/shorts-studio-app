@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1-Second Cosmic Survival Lab | 1秒極限宇宙生存模擬器</title>
+  <link rel="canonical" href="https://stevenwong0731.github.io/shorts-studio-app/lab/cosmic/" />
+  <meta name="description" content="Interactive 25-World Extreme Physics Survival Simulator (Mars, ISS Orbit, Venus, Neutron Star &amp; 21 Pro Worlds) with live HTML5 Canvas &amp; 1-tap 1080x1920 PNG card export." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "1-Second Cosmic Survival Lab / 1秒極限宇宙生存模擬器", "url": "https://stevenwong0731.github.io/shorts-studio-app/lab/cosmic/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (HTML5 Canvas)", "inLanguage": ["zh-Hant", "en-US"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <style>
+    :root { --bg:#070d1a; --card:#0f172a; --border:rgba(148,163,184,.24); --text:#f8fafc; --muted:#94a3b8; --cyan:#38e0ff; --gold:#ffd447; --emerald:#34d399; --coral:#fb7185; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC",sans-serif; background:radial-gradient(circle at top,#11203d 0%,#070d1a 58%); color:var(--text); }
+    .wrap { max-width:920px; margin:0 auto; padding:16px 14px 48px; }
+    .topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; font-size:13px; }
+    .topbar a { color:var(--cyan); text-decoration:none; font-weight:600; }
+    .lang-btn { border:1px solid var(--border); background:rgba(30,41,59,.85); color:var(--text); border-radius:999px; padding:7px 14px; font-weight:700; cursor:pointer; }
+    .panel { background:rgba(15,23,42,.88); border:1px solid var(--border); border-radius:18px; padding:16px; margin-bottom:14px; box-shadow:0 16px 40px rgba(0,0,0,.32); }
+    h1 { margin:6px 0 6px; font-size:24px; line-height:1.25; }
+    .sub { margin:0 0 12px; color:var(--muted); font-size:14px; line-height:1.55; }
+    .grid { display:grid; grid-template-columns:1fr; gap:14px; }
+    @media (min-width:760px) { .grid { grid-template-columns:1.1fr 1fr; } }
+    canvas { width:100%; border-radius:14px; border:1px solid rgba(56,224,255,.28); background:#050914; display:block; }
+    .controls label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; font-weight:600; }
+    .suit-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px; }
+    .suit-btn { padding:9px 10px; border-radius:12px; border:1px solid var(--border); background:#111c33; color:var(--text); font-size:12.5px; font-weight:700; cursor:pointer; text-align:left; }
+    .suit-btn.active { border-color:var(--cyan); background:rgba(56,224,255,.15); color:var(--cyan); }
+    .kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+    .kpi { background:#0b1325; border:1px solid var(--border); border-radius:12px; padding:10px; }
+    .kpi-lbl { font-size:11px; color:var(--muted); text-transform:uppercase; }
+    .kpi-val { font-size:18px; font-weight:800; margin-top:3px; color:var(--gold); font-variant-numeric:tabular-nums; }
+    .world-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(138px,1fr)); gap:8px; margin-top:10px; }
+    .world-btn { padding:10px 9px; border-radius:12px; border:1px solid var(--border); background:#111c33; color:var(--text); font-size:12.5px; font-weight:700; cursor:pointer; text-align:left; }
+    .world-btn.active { border-color:var(--cyan); background:rgba(56,224,255,.18); }
+    .world-btn.locked { opacity:.76; border-style:dashed; border-color:rgba(255,212,71,.45); }
+    .cta-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:11px 16px; border-radius:12px; border:none; font-weight:800; font-size:13.5px; cursor:pointer; text-decoration:none; }
+    .btn-cyan { background:linear-gradient(135deg,#38e0ff,#2563eb); color:#04111f; }
+    .btn-gold { background:linear-gradient(135deg,#ffd447,#f59e0b); color:#1a1000; }
+    .btn-ghost { background:rgba(30,41,59,.9); border:1px solid var(--border); color:var(--text); }
+    .unlock-box { background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(37,99,235,.16)); border:1.5px solid rgba(52,211,153,.45); }
+    .foot { text-align:center; font-size:12.5px; color:var(--muted); margin-top:18px; }
+    .foot a { color:var(--cyan); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div><a href="/shorts-studio-app/lab/">&#8592; All Interactive Labs</a> &middot; <a href="/shorts-studio-app/links/ch1/">@CosmicLimitTW</a> &middot; <a href="/shorts-studio-app/links/ch2/">@OneSecondPhysics</a></div>
+      <button type="button" class="lang-btn" id="btn-lang-toggle">Switch EN / 繁中</button>
+    </div>
+
+    <section class="panel">
+      <div style="font-size:12px;font-weight:800;color:var(--cyan);letter-spacing:.04em;" id="lab-kicker">LIVE HTML5 PHYSICS LAB &middot; 4 FREE WORLDS + 21 PRO WORLDS</div>
+      <h1 id="lab-title">1 秒極限宇宙生存模擬器（25 星球物理實驗室）</h1>
+      <p class="sub" id="lab-sub">免下載 .zip，在手機瀏覽器直接調體重與太空衣等級，實測火星、國際太空站軌道、金星 92 大氣壓與中子星生存時間，一鍵匯出 1080&times;1920 生存報告圖卡。</p>
+
+      <div class="grid">
+        <div>
+          <canvas id="sim-canvas" width="540" height="420"></canvas>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+            <button type="button" class="cta-btn btn-cyan" id="btn-export-png">📸 匯出 1080&times;1920 生存報告 PNG</button>
+            <a class="cta-btn btn-ghost" id="btn-upsell-gumroad" href="https://wongu.gumroad.com/l/cosmic-visual-atlas-zh" target="_blank" rel="noopener">🌌 博物館版 4K+300DPI 典藏包 &#8599;</a>
+          </div>
+        </div>
+        <div class="controls">
+          <label for="mass-slider"><span id="lbl-mass">你的地球體重</span>: <strong id="mass-val" style="color:var(--cyan);">70 kg</strong></label>
+          <input id="mass-slider" type="range" min="30" max="140" value="70" style="width:100%;accent-color:#38e0ff;" />
+
+          <label id="lbl-suit">防護裝備等級（4 檔切換）</label>
+          <div class="suit-row" id="suit-grid"></div>
+
+          <div class="kpi-grid">
+            <div class="kpi"><div class="kpi-lbl" id="k-surv-lbl">預估生還時間</div><div class="kpi-val" id="k-surv-val">15.0 s</div></div>
+            <div class="kpi"><div class="kpi-lbl" id="k-wt-lbl">當地等效體重</div><div class="kpi-val" id="k-wt-val">26.6 kg</div></div>
+            <div class="kpi"><div class="kpi-lbl" id="k-env-lbl">極限環境參數</div><div class="kpi-val" id="k-env-val" style="font-size:14px;color:var(--cyan);">0.006 atm</div></div>
+            <div class="kpi"><div class="kpi-lbl" id="k-cause-lbl">主要致命物理機制</div><div class="kpi-val" id="k-cause-val" style="font-size:13px;color:var(--coral);">Ebullism</div></div>
+          </div>
+          <p id="verdict-text" style="margin:10px 0 0;font-size:13px;line-height:1.55;color:#cbd5e1;"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 style="margin:0;font-size:17px;" id="worlds-heading">選擇空降星球（前 4 顆免費暢玩 · 其餘 21 顆填信箱 1 秒全解鎖）</h2>
+        <span id="unlock-badge" style="font-size:12px;font-weight:700;color:var(--gold);">4 / 25 Unlocked</span>
+      </div>
+      <div class="world-grid" id="world-grid"></div>
+    </section>
+
+    <section class="panel unlock-box" id="unlock-panel">
+      <h2 style="margin:0 0 6px;font-size:18px;" id="unlock-title">🔓 1 秒免費解鎖全部 25 顆極限星球＋免費領取 $0+ 4K 圖卡入門包</h2>
+      <p class="sub" id="unlock-sub" style="margin-bottom:10px;">輸入常用信箱，立即在當前瀏覽器解鎖人馬座 A* 黑洞、木衛二冰下深海、木星金屬氫、磁星等全部 21 顆進階星球，並同步開啟預填好的 $0+ 免費入門包結帳頁。</p>
+      <form class="instant-unlock-form" id="cosmic-unlock-form" data-channel="lab_cosmic" data-gumroad-free="https://wongu.gumroad.com/l/cosmic-visual-atlas-zh" style="display:flex;flex-wrap:wrap;gap:8px;">
+        <input type="email" name="email" required autocomplete="email" placeholder="Enter your email to unlock all 25 worlds free..." style="flex:1 1 240px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid rgba(56,224,255,.38);background:#070d1a;color:#f8fafc;font-size:14px;" />
+        <button type="submit" class="cta-btn btn-gold" id="btn-unlock-submit">⚡ 免費解鎖 25 星球＋領 $0 圖卡包</button>
+        <div class="instant-unlock-status" aria-live="polite" style="flex:1 0 100%;font-size:13px;color:var(--emerald);"></div>
+      </form>
+    </section>
+
+    <div class="foot">
+      <a href="/shorts-studio-app/articles/lf004-iss-orbital-bullet/">LF004 軌道開槍全解</a> &middot;
+      <a href="/shorts-studio-app/articles/lf002-extreme-worlds/">LF002 4 Deadliest Worlds</a> &middot;
+      <a href="/shorts-studio-app/links/ch1/">@CosmicLimitTW</a> &middot;
+      <a href="/shorts-studio-app/links/ch2/">@OneSecondPhysics</a>
+    </div>
+  </main>
+  <script>
+  (function() {
+    var qs = new URLSearchParams(window.location.search || "");
+    var lang = (qs.get("lang") || "").toLowerCase() === "en" ? "en" : "zh";
+    var unlocked = localStorage.getItem("ep12_cosmic_unlocked") === "1";
+    var WORLDS = [
+      { id:"mars", free:true, g:0.38, temp:"-63°C", atm:"0.006 atm", color:"#ea580c", baseSec:15, zh:"火星地表", en:"Mars Surface", causeZh:"低壓體液沸騰與失壓缺氧", causeEn:"Low-pressure ebullism & hypoxia" },
+      { id:"iss", free:true, g:0.0001, temp:"-157~121°C", atm:"0 atm (400km)", color:"#38bdf8", baseSec:15, zh:"ISS 400km 軌道", en:"ISS 400km Orbit", causeZh:"真空失壓 15 秒意識喪失（切勿憋氣）", causeEn:"15s vacuum blackout (never hold breath)" },
+      { id:"venus", free:true, g:0.90, temp:"465°C", atm:"92 atm", color:"#f59e0b", baseSec:1.2, zh:"金星地表", en:"Venus Surface", causeZh:"92 倍海壓瞬間壓潰＋465°C 熔鉛高溫", causeEn:"92 atm crush + 465°C lead-melting heat" },
+      { id:"neutron", free:true, g:2e11, temp:"600,000 K", atm:"10¹² G Mag", color:"#a78bfa", baseSec:0.000001, zh:"中子星表面", en:"Neutron Star", causeZh:"2000 億倍重力微秒壓成原子薄膜", causeEn:"200-billion-G instant atomic flattening" },
+      { id:"sgra", free:false, g:1.5e6, temp:"10¹⁰ K Disk", atm:"Event Horizon", color:"#ec4899", baseSec:0.0004, zh:"人馬座 A* 黑洞", en:"Sagittarius A*", causeZh:"極端潮汐力拉成意大利麵效應", causeEn:"Extreme tidal spaghettification" },
+      { id:"jupiter", free:false, g:2.53, temp:"20,000°C Core", atm:"2M atm", color:"#f97316", baseSec:0.3, zh:"木星液態金屬氫", en:"Jupiter Metallic H", causeZh:"百萬倍大氣壓與超臨界電漿高溫", causeEn:"Megabar pressure + supercritical plasma" },
+      { id:"europa", free:false, g:0.134, temp:"-160°C Ice", atm:"100km Ocean", color:"#22d3ee", baseSec:22, zh:"木衛二冰下深海", en:"Europa Ocean", causeZh:"極寒輻射帶與 20 公里冰蓋封鎖", causeEn:"Jovian radiation + 20km ice crust" },
+      { id:"saturn_ring", free:false, g:1.06, temp:"-180°C", atm:"20 km/s Ice", color:"#eab308", baseSec:0.8, zh:"土星 B 環", en:"Saturn B-Ring", causeZh:"每秒 20 公里超高速冰岩碎彈撞擊", causeEn:"20 km/s supersonic ice shrapnel" },
+      { id:"solar_flare", free:false, g:28.0, temp:"15M Kelvin", atm:"X-Class Plasma", color:"#ef4444", baseSec:0.002, zh:"X 級太陽閃焰", en:"X-Class Solar Flare", causeZh:"1500 萬 K 電漿與致死 X 射線暴", causeEn:"15M-Kelvin plasma & lethal X-ray burst" },
+      { id:"magnetar", free:false, g:3e11, temp:"10⁸ K", atm:"10¹⁵ Gauss", color:"#8b5cf6", baseSec:0.0000001, zh:"極端磁星", en:"Magnetar", causeZh:"原子電子雲被磁場直接拉扯解離", causeEn:"Magnetic field rips atomic electron clouds" },
+      { id:"titan", free:false, g:0.14, temp:"-179°C", atm:"1.45 atm N2", color:"#d97706", baseSec:40, zh:"土衛六甲烷湖", en:"Titan Methane Sea", causeZh:"-179°C 瞬間冷凍與無氧氮氣", causeEn:"-179°C flash freeze & zero oxygen" },
+      { id:"io", free:false, g:0.183, temp:"1,600°C Lava", atm:"Sulfur Plume", color:"#facc15", baseSec:4.5, zh:"木衛一硫磺火山", en:"Io Volcanoes", causeZh:"每日 3600 雷姆致命木星輻射", causeEn:"3,600 rem/day lethal Jovian radiation" },
+      { id:"mercury", free:false, g:0.38, temp:"430°C / -180°C", atm:"Exosphere", color:"#94a3b8", baseSec:12, zh:"水星晨昏線", en:"Mercury Terminator", causeZh:"無大氣極端日夜溫差 610°C", causeEn:"610°C vacuum thermal shock" },
+      { id:"pluto", free:false, g:0.063, temp:"-230°C", atm:"Nitrogen Frost", color:"#60a5fa", baseSec:18, zh:"冥王星氮冰原", en:"Pluto Nitrogen Ice", causeZh:"-230°C 氮冰低溫與極微弱氣壓", causeEn:"-230°C nitrogen frost vacuum" },
+      { id:"uranus", free:false, g:0.89, temp:"-224°C", atm:"Diamond Rain", color:"#38bdf8", baseSec:2.5, zh:"天王星鑽石雨", en:"Uranus Diamond Rain", causeZh:"900 km/h 超音速冰風暴與高壓", causeEn:"900 km/h supersonic ice winds" },
+      { id:"neptune", free:false, g:1.14, temp:"-214°C", atm:"2,100 km/h", color:"#3b82f6", baseSec:1.8, zh:"海王星超音速風", en:"Neptune Wind Core", causeZh:"時速 2100 公里太陽系最強狂風", causeEn:"2,100 km/h fastest winds in solar system" },
+      { id:"corot7b", free:false, g:1.9, temp:"2,600°C", atm:"Rock Vapor", color:"#f43f5e", baseSec:0.08, zh:"熔岩系外行星", en:"Lava Exoplanet", causeZh:"矽酸鹽岩漿雨與 2600°C 灼燒", causeEn:"Molten silicate rock rain at 2,600°C" },
+      { id:"hd189733b", free:false, g:2.2, temp:"1,000°C", atm:"Glass Rain", color:"#0ea5e9", baseSec:0.15, zh:"玻璃雨藍星", en:"HD 189733b Glass", causeZh:"時速 8700 公里橫飛熔融玻璃雨", causeEn:"8,700 km/h sideways molten glass rain" },
+      { id:"sun_core", free:false, g:28.0, temp:"15M°C", atm:"250B atm", color:"#fbbf24", baseSec:0.0000005, zh:"太陽核聚變核心", en:"Solar Fusion Core", causeZh:"2500 億大氣壓直接氣化電離", causeEn:"250-billion-atm instant plasma ionization" },
+      { id:"white_dwarf", free:false, g:350000, temp:"100,000 K", atm:"Degenerate", color:"#e2e8f0", baseSec:0.00002, zh:"白矮星表面", en:"White Dwarf", causeZh:"35 萬倍重力瞬間壓碎骨骼", causeEn:"350,000-G instantaneous structural collapse" },
+      { id:"enceladus", free:false, g:0.011, temp:"-201°C", atm:"Ice Geyser", color:"#67e8f9", baseSec:20, zh:"土衛二冰噴泉", en:"Enceladus Geyser", causeZh:"微弱重力與每秒 400m 冰晶噴流", causeEn:"400 m/s supersonic cryovolcano plume" },
+      { id:"ganymede", free:false, g:0.146, temp:"-163°C", atm:"Thin O2", color:"#93c5fd", baseSec:19, zh:"木衛三磁場衛星", en:"Ganymede", causeZh:"極寒真空與強輻射帶", causeEn:"Cryogenic vacuum + radiation" },
+      { id:"ceres", free:false, g:0.029, temp:"-105°C", atm:"Vacuum", color:"#a8a29e", baseSec:16, zh:"穀神星矮行星", en:"Ceres Dwarf Planet", causeZh:"3% 地球重力與太空真空失壓", causeEn:"0.03G gravity + vacuum ebullism" },
+      { id:"trappist1e", free:false, g:0.93, temp:"-20~15°C", atm:"Tidally Locked", color:"#34d399", baseSec:180, zh:"TRAPPIST-1e 宜居帶", en:"TRAPPIST-1e", causeZh:"潮汐鎖定永晝永夜＋紅矮星閃焰", causeEn:"Tidal lock + red dwarf flare surges" },
+      { id:"mariana", free:false, g:1.0, temp:"2°C", atm:"1,086 atm", color:"#0284c7", baseSec:0.04, zh:"馬里亞納萬米海溝", en:"Mariana 11km Trench", causeZh:"1086 倍大氣壓毫秒內爆壓扁", causeEn:"1,086 atm instant hydrostatic implosion" }
+    ];
+    var SUITS = [
+      { id:"bare", mult:1, zh:"裸身空降", en:"Unprotected" },
+      { id:"emu", mult:420, zh:"NASA EMU 宇航服", en:"NASA EMU Suit" },
+      { id:"venera", mult:3200, zh:"金星13號鈦合金艙", en:"Venera-13 Titanium" },
+      { id:"parker", mult:18000, zh:"帕克碳複合防熱盾", en:"Parker Carbon Shield" }
+    ];
+    var curWorld = WORLDS[0];
+    var curSuit = SUITS[0];
+    var massKg = 70;
+    var animT = 0;
+
+    function fmtSec(sec) {
+      if (sec < 0.001) return (sec * 1e6).toFixed(1) + " µs";
+      if (sec < 1) return (sec * 1000).toFixed(1) + " ms";
+      if (sec < 120) return sec.toFixed(1) + " s";
+      if (sec < 7200) return (sec / 60).toFixed(1) + " min";
+      return (sec / 3600).toFixed(1) + " hrs";
+    }
+    function calcSurv(w, s) {
+      var cap = (w.g > 1000) ? w.baseSec * (s.id === "bare" ? 1 : 2.2) : w.baseSec * s.mult;
+      return cap;
+    }
+    function renderControls() {
+      var isZh = lang === "zh";
+      document.documentElement.lang = isZh ? "zh-Hant" : "en";
+      document.getElementById("lab-kicker").textContent = isZh ? "LIVE HTML5 物理實驗室 · 4 顆免費暢玩 ＋ 21 顆進階星球" : "LIVE HTML5 PHYSICS LAB · 4 FREE WORLDS + 21 PRO WORLDS";
+      document.getElementById("lab-title").textContent = isZh ? "1 秒極限宇宙生存模擬器（25 星球物理實驗室）" : "1-Second Cosmic Survival Lab (25-World Physics Simulator)";
+      document.getElementById("lab-sub").textContent = isZh
+        ? "免下載 .zip，在手機瀏覽器直接調體重與太空衣等級，實測火星、國際太空站軌道、金星 92 大氣壓與中子星生存時間，一鍵匯出 1080×1920 生存報告圖卡。"
+        : "Zero .zip download needed on mobile — tune your weight and suit tier, simulate Mars, ISS Orbit, Venus 92 atm, and Neutron Stars live, and export a 1080×1920 Survival Card PNG.";
+      document.getElementById("lbl-mass").textContent = isZh ? "你的地球體重" : "Your Earth Weight";
+      document.getElementById("lbl-suit").textContent = isZh ? "防護裝備等級（4 檔切換）" : "Protective Suit Tier (4 Modes)";
+      document.getElementById("k-surv-lbl").textContent = isZh ? "預估生還時間" : "Est. Survival Time";
+      document.getElementById("k-wt-lbl").textContent = isZh ? "當地等效體重" : "Local Weight";
+      document.getElementById("k-env-lbl").textContent = isZh ? "極限氣壓 / 溫度" : "Pressure / Temp";
+      document.getElementById("k-cause-lbl").textContent = isZh ? "核心物理死因" : "Primary Hazard";
+      document.getElementById("btn-export-png").textContent = isZh ? "📸 匯出 1080×1920 生存報告 PNG" : "📸 Export 1080×1920 Survival Card PNG";
+      var gumUrl = isZh ? "https://wongu.gumroad.com/l/cosmic-visual-atlas-zh" : "https://wongu.gumroad.com/l/extreme-physics-visual-pack";
+      document.getElementById("btn-upsell-gumroad").href = gumUrl;
+      document.getElementById("btn-upsell-gumroad").textContent = isZh ? "🌌 典藏版 4K+300DPI 圖鑑包 ($15) ↗" : "🌌 Museum 4K+300DPI Compendium ($19) ↗";
+      document.getElementById("cosmic-unlock-form").setAttribute("data-gumroad-free", gumUrl);
+      document.getElementById("worlds-heading").textContent = isZh ? "選擇空降星球（前 4 顆免費 · 填信箱 1 秒解鎖全部 25 顆）" : "Choose Drop World (4 Free · Unlock All 25 Worlds in 1 Tap)";
+      document.getElementById("unlock-badge").textContent = (unlocked ? "25 / 25 Unlocked ✅" : "4 / 25 Free Unlocked");
+      document.getElementById("unlock-title").textContent = isZh ? "🔓 1 秒免費解鎖全部 25 顆極限星球＋免費領 $0+ 4K 入門包" : "🔓 Unlock All 25 Worlds Instantly + Claim Free $0+ 4K Sampler";
+      document.getElementById("btn-unlock-submit").textContent = isZh ? "⚡ 免費解鎖 25 星球＋領 $0 圖卡包" : "⚡ Unlock All 25 Worlds + $0 Sampler";
+
+      var sg = document.getElementById("suit-grid");
+      sg.innerHTML = "";
+      SUITS.forEach(function(s) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "suit-btn" + (curSuit.id === s.id ? " active" : "");
+        b.textContent = isZh ? s.zh : s.en;
+        b.onclick = function() { curSuit = s; renderControls(); };
+        sg.appendChild(b);
+      });
+
+      var wg = document.getElementById("world-grid");
+      wg.innerHTML = "";
+      WORLDS.forEach(function(w) {
+        var isLocked = !w.free && !unlocked;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "world-btn" + (curWorld.id === w.id ? " active" : "") + (isLocked ? " locked" : "");
+        b.textContent = (isLocked ? "🔒 " : "🪐 ") + (isZh ? w.zh : w.en);
+        b.onclick = function() {
+          if (isLocked) {
+            document.getElementById("unlock-panel").scrollIntoView({ behavior: "smooth" });
+            var emInp = document.querySelector("#cosmic-unlock-form input[type='email']");
+            if (emInp) emInp.focus();
+            return;
+          }
+          curWorld = w;
+          renderControls();
+        };
+        wg.appendChild(b);
+      });
+
+      var surv = calcSurv(curWorld, curSuit);
+      var localW = curWorld.g > 1e4 ? (massKg * curWorld.g).toExponential(1) + " kg" : (massKg * curWorld.g).toFixed(1) + " kg";
+      document.getElementById("mass-val").textContent = massKg + " kg";
+      document.getElementById("k-surv-val").textContent = fmtSec(surv);
+      document.getElementById("k-wt-val").textContent = localW;
+      document.getElementById("k-env-val").textContent = curWorld.atm + " · " + curWorld.temp;
+      document.getElementById("k-cause-val").textContent = isZh ? curWorld.causeZh : curWorld.causeEn;
+      document.getElementById("verdict-text").textContent = isZh
+        ? "實測結論：身穿「" + curSuit.zh + "」空降「" + curWorld.zh + "」，等效體重 " + localW + "，預估可支撐 " + fmtSec(surv) + "。"
+        : "Result: Dropping onto " + curWorld.en + " in " + curSuit.en + " puts your local weight at " + localW + " with an estimated survival window of " + fmtSec(surv) + ".";
+    }
+
+    function drawFrame(ctx, W, H, t, isCard) {
+      var grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, "#0b1429");
+      grad.addColorStop(1, "#040812");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      for (var i = 0; i < 42; i++) {
+        var sx = ((i * 137.5) % W);
+        var sy = ((i * 73.1 + t * 8) % H);
+        ctx.fillStyle = "rgba(226,232,240," + (0.25 + (i % 5) * 0.14) + ")";
+        ctx.fillRect(sx, sy, isCard ? 3 : 2, isCard ? 3 : 2);
+      }
+
+      var cx = W / 2;
+      var cy = isCard ? H * 0.42 : H * 0.50;
+      var r = isCard ? 220 : 102;
+      var glow = ctx.createRadialGradient(cx, cy, r * 0.25, cx, cy, r * 1.9);
+      glow.addColorStop(0, curWorld.color);
+      glow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 1.9, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = curWorld.color;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "rgba(56,224,255,0.65)";
+      ctx.lineWidth = isCard ? 4 : 2;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, r * 1.55, r * 0.42, -0.22, 0, Math.PI * 2);
+      ctx.stroke();
+
+      var ang = t * 1.3;
+      var ox = cx + Math.cos(ang) * r * 1.55;
+      var oy = cy + Math.sin(ang) * r * 0.42;
+      ctx.fillStyle = "#ffd447";
+      ctx.beginPath();
+      ctx.arc(ox, oy, isCard ? 12 : 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      var isZh = lang === "zh";
+      var survStr = fmtSec(calcSurv(curWorld, curSuit));
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "800 " + (isCard ? 44 : 20) + "px -apple-system,sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText((isZh ? curWorld.zh : curWorld.en) + " · " + curWorld.temp, cx, isCard ? 160 : 40);
+      ctx.fillStyle = "#ffd447";
+      ctx.font = "900 " + (isCard ? 88 : 38) + "px ui-monospace,monospace";
+      ctx.fillText(survStr, cx, isCard ? H * 0.72 : H - 46);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 " + (isCard ? 30 : 13) + "px -apple-system,sans-serif";
+      ctx.fillText((isZh ? curSuit.zh : curSuit.en) + " · " + massKg + "kg · " + (isZh ? "@CosmicLimitTW" : "@OneSecondPhysics"), cx, isCard ? H * 0.79 : H - 18);
+      if (isCard) {
+        ctx.fillStyle = "#38e0ff";
+        ctx.font = "700 28px -apple-system,sans-serif";
+        ctx.fillText(isZh ? curWorld.causeZh : curWorld.causeEn, cx, H * 0.85);
+        ctx.fillStyle = "#64748b";
+        ctx.font = "600 24px ui-monospace,monospace";
+        ctx.fillText("stevenwong0731.github.io/shorts-studio-app/lab/cosmic/", cx, H * 0.93);
+      }
+    }
+
+    var cvs = document.getElementById("sim-canvas");
+    var cctx = cvs.getContext("2d");
+    function tick() {
+      animT += 0.025;
+      drawFrame(cctx, cvs.width, cvs.height, animT, false);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    document.getElementById("mass-slider").addEventListener("input", function(ev) {
+      massKg = parseInt(ev.target.value, 10) || 70;
+      renderControls();
+    });
+    document.getElementById("btn-lang-toggle").addEventListener("click", function() {
+      lang = lang === "zh" ? "en" : "zh";
+      renderControls();
+    });
+    document.getElementById("btn-export-png").addEventListener("click", function() {
+      var off = document.createElement("canvas");
+      off.width = 1080;
+      off.height = 1920;
+      drawFrame(off.getContext("2d"), 1080, 1920, animT, true);
+      var a = document.createElement("a");
+      a.download = "cosmic_survival_" + curWorld.id + "_1080x1920.png";
+      a.href = off.toDataURL("image/png");
+      a.click();
+    });
+
+    var form = document.getElementById("cosmic-unlock-form");
+    form.addEventListener("submit", function(ev) {
+      ev.preventDefault();
+      var inp = form.querySelector('input[type="email"]');
+      var st = form.querySelector(".instant-unlock-status");
+      var em = (inp && inp.value ? inp.value : "").trim();
+      if (!em || em.indexOf("@") < 1 || em.indexOf(".") < 3) {
+        if (st) st.textContent = "Please enter a valid email address.";
+        return;
+      }
+      unlocked = true;
+      localStorage.setItem("ep12_cosmic_unlocked", "1");
+      renderControls();
+      var gumBase = form.getAttribute("data-gumroad-free") || "";
+      if (gumBase) {
+        try {
+          var u = new URL(gumBase);
+          u.searchParams.set("wanted", "true");
+          u.searchParams.set("email", em);
+          u.searchParams.set("utm_source", qs.get("src") || qs.get("utm_source") || "youtube");
+          u.searchParams.set("utm_medium", "interactive_lab");
+          u.searchParams.set("utm_campaign", "lab_cosmic_" + lang + (qs.get("vid") ? "_" + qs.get("vid") : ""));
+          u.searchParams.set("referrer", "shorts_studio_lab_cosmic_" + (qs.get("vid") || qs.get("src") || lang));
+          window.open(u.toString(), "_blank", "noopener");
+        } catch (e) {
+          window.open(gumBase, "_blank", "noopener");
+        }
+      }
+      if (st) st.textContent = (lang === "zh" ? "✅ 已立即解鎖全部 25 顆星球！並同步開啟預填好的 $0 免費圖卡包：" : "✅ All 25 worlds unlocked immediately! Pre-filled $0 sampler opened for ") + em;
+    });
+
+    renderControls();
+  })();
+  </script>
+</body>
+</html>

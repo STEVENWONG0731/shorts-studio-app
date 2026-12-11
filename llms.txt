@@ -1,0 +1,29 @@
+# Shorts Studio Educational Network & Apex Data-Doc Studio
+
+> Six-channel educational science, astrophysics, audited SEC unit-economics, and Python data-visualization network with zero-install interactive browser labs and open-download creator kits.
+
+## Interactive Browser Labs (Free · Zero Install)
+- [Interactive Labs Directory](https://stevenwong0731.github.io/shorts-studio-app/lab/): Overview of all free browser-based simulators and chart tools.
+- [1-Second Cosmic Survival Lab (ZH/EN)](https://stevenwong0731.github.io/shorts-studio-app/lab/cosmic/): Bilingual 25-world HTML5 Canvas extreme physics survival simulator with 1080x1920 PNG card export.
+- [2-Second Dark-Mode 1080p SEC & AI Chart Studio](https://stevenwong0731.github.io/shorts-studio-app/lab/datadoc/): Browser chart generator with Costco SEC margin, NVIDIA gross margin, Python vs After Effects, and SaaS decoy pricing presets.
+
+## Free Creator Tools & B2B Studio
+- [B2B Data-Doc Video Studio & Free Tier-0 Python 1080p Renderer](https://stevenwong0731.github.io/shorts-studio-app/b2b/): Standalone portfolio ($149 pilot / $499 turnkey 60s explainer) + $0+ offline Python chart renderer.
+- [Apex Data-Doc Free 1-File Python 1080p Chart Renderer on Gumroad ($0+)](https://wongu.gumroad.com/l/apex-datadoc-free-renderer)
+
+## Original Research & Video Companion Articles
+- [Why Putting AI Data Centers in Space Is a Physics Trap](https://stevenwong0731.github.io/shorts-studio-app/articles/lf001-orbital-supercomputers/): Space Engineering & Thermodynamics
+- [Surviving 1 Second on 4 Lethal Worlds: Venus, Saturn's Rings, a Solar Flare & a Neutron Star](https://stevenwong0731.github.io/shorts-studio-app/articles/lf002-extreme-worlds/): Astrophysics & Extreme Survival
+- [Why Costco Makes 3.8% While Nvidia Makes 66.1% (Real Filing Math)](https://stevenwong0731.github.io/shorts-studio-app/articles/lf003-retail-margin-paradox/): Business Strategy & Public Filing Math
+- [如果在太空站朝地球開一槍，子彈會去哪？90分鐘軌道物理全解](https://stevenwong0731.github.io/shorts-studio-app/articles/lf004-iss-orbital-bullet/): 軌道力學與極限太空物理
+- [15 Hours in After Effects vs 2s in Python (Free Chart Engine)](https://stevenwong0731.github.io/shorts-studio-app/articles/lf005-zero-ae-python-charts/): Python Data Visualization & Creator Automation
+
+## Official Creator Channel Resource Hubs
+- [極限宇宙實驗室 (@CosmicLimitTW)](https://stevenwong0731.github.io/shorts-studio-app/links/ch1/): 太空宇宙、未來硬科技、深海與極限工程
+- [One Second Physics (@OneSecondPhysics)](https://stevenwong0731.github.io/shorts-studio-app/links/ch2/): Space, Astrophysics, Extreme What-If Scenarios & Mega Engineering
+- [Hidden Price Tag Lab (@HiddenPriceTagLab)](https://stevenwong0731.github.io/shorts-studio-app/links/ch3/): Business Case Studies, Hidden Marketing Psychology & Everyday Economics (Zero Financial Advice)
+- [5-Second AI Test (@5SecondAITest)](https://stevenwong0731.github.io/shorts-studio-app/links/ch4/): Free AI Tools, Productivity Automation & Frontier AI Breakthroughs
+- [Abyssal Survival (@AbyssalSurvival)](https://stevenwong0731.github.io/shorts-studio-app/links/ch5/): Deep Ocean Trenches, Subterranean Extremes & Earth's Forbidden Physics (Zero YMYL)
+- [LostEngineeringLab (@LostEngineeringLab)](https://stevenwong0731.github.io/shorts-studio-app/links/ch6/): Ancient Engineering, Prehistoric Giants & Extraordinary Nature (100% Evergreen Zero-Controversy)
+
+Sitemap: https://stevenwong0731.github.io/shorts-studio-app/sitemap.xml

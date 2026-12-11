@@ -247,6 +247,8 @@
       </div>
     </section>
 
+    <section class="card" id="interactive-browser-lab" style="border:1.5px solid rgba(37,99,235,.32);background:linear-gradient(135deg,#ffffff 0%,#eff6ff 100%);"><div class="pill">🎮 免費互動實驗室 &middot; 免下載即玩（手機直開）</div><h2 class="section-title" style="margin-top:4px;">1 秒極限宇宙生存模擬器（25 星球物理實驗室）</h2><p class="sub" style="margin-bottom:10px;">輸入你的體重、切換 NASA 宇航服與金星 13 號鈦合金艙，即時測算你在火星、ISS 軌道、金星與中子星能撐幾毫秒，還能一鍵匯出 1080&times;1920 專屬生存報告圖卡！</p><a class="sponsor-btn" href="/shorts-studio-app/lab/cosmic/?lang=zh&amp;src=hub_ch1">🚀 立刻免費開玩宇宙生存模擬器 &rarr;</a></section>
+
     <section class="card"><h2 class="section-title">精選數位指南</h2><a class="offer-btn" href="/shorts-studio-app/links/ch1/cosmic-visual-atlas/"><div><div class="offer-title">極限宇宙與物理尺度視覺圖鑑包（博物館典藏版 v2.0）</div><div class="offer-sub">12 張原創博物館級暗黑海報 + 24 張真 4K 桌面/手機壁紙 + 6 張 300 DPI 可印刷海報 + 離線《1 秒宇宙生存模擬器》+ Notion 25 星球資料庫與個人/課堂授權</div></div><span class="offer-arrow">$15 USD &rarr;</span></a></section>
 
     <section class="card" id="tiers">  <h2 class="section-title">數位產品與 B2B 訂製階梯</h2>  <div class="tier-grid"><div class="tier-card tier-free" id="free-starter">  <div class="tier-head">    <div class="tier-name">免費入門包：4 星球博物館級圖卡＋2 張 4K 壁紙</div>    <span class="tier-price">$0+ 免費領取</span>  </div>  <p class="tier-desc">繁體中文免費體驗包：金星 465°C / 土星環 20km/s / X 級太陽閃焰 / 中子星 4 張原創暗黑圖卡 ＋ 2 張真 4K 無文字桌面壁紙。</p>  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"><a class="tier-cta" href="https://wongu.gumroad.com/l/cosmic-visual-atlas-zh?option=k3MBVJgGPHY1eyD9Aroulg%3D%3D" target="_blank" rel="noopener">免費領取 4 星球極限圖卡 ($0+)</a> <a class="tier-cta" style="background:var(--soft);color:var(--text);border:1px solid var(--border);" href="/shorts-studio-app/links/ch1/cosmic-visual-atlas/#free-starter">查看詳情 →</a></div></div><div class="tier-card tier-highlight" id="complete-pack">  <div class="tier-head">    <div class="tier-name">極限宇宙與物理尺度視覺圖鑑包（博物館典藏版 v2.0）</div>    <span class="tier-price">$15 USD</span>  </div>  <p class="tier-desc">12 張原創博物館級海報 + 24 張真 4K 桌面/手機壁紙 + 6 張 300 DPI (2400×3000) 相框印刷海報 + 離線互動《1 秒宇宙生存模擬器》+ 25 星球 Notion 庫與課堂授權。</p>  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"><a class="tier-cta" href="https://wongu.gumroad.com/l/cosmic-visual-atlas-zh?option=np_VHy5UL-yp4EtxuBranA%3D%3D" target="_blank" rel="noopener">立即取得 $15 完整視覺圖鑑包</a> <a class="tier-cta" style="background:var(--soft);color:var(--text);border:1px solid var(--border);" href="/shorts-studio-app/links/ch1/cosmic-visual-atlas/#complete-pack">查看詳情 →</a></div></div></div></section>
@@ -262,11 +264,15 @@
     </section>
 
     <div class="foot">
-      <a href="/shorts-studio-app/links/">查看全部 6 大垂直頻道聯播網</a> &middot; <a href="/shorts-studio-app/articles/">Research Articles</a> &middot; <a href="/shorts-studio-app/tiktok-app/">Shorts Studio Creator Workbench</a>
+      <a href="/shorts-studio-app/lab/">Interactive Labs</a> &middot; <a href="/shorts-studio-app/links/">查看全部 6 大垂直頻道聯播網</a> &middot; <a href="/shorts-studio-app/articles/">Research Articles</a> &middot; <a href="/shorts-studio-app/tiktok-app/">Shorts Studio Creator Workbench</a>
     </div>
   </main>
   <script>
   (function() {
+    var pageParams = new URLSearchParams(window.location.search || "");
+    var refSrc = (pageParams.get("src") || pageParams.get("utm_source") || "youtube").trim();
+    var refVid = (pageParams.get("vid") || "").trim();
+    var refMed = (pageParams.get("utm_medium") || "bio_hub").trim();
     document.querySelectorAll(".instant-unlock-form").forEach(function(form) {
       form.addEventListener("submit", function(ev) {
         ev.preventDefault();
@@ -293,9 +299,10 @@
             var u = new URL(gumBase);
             u.searchParams.set("wanted", "true");
             u.searchParams.set("email", em);
-            u.searchParams.set("utm_source", "youtube");
-            u.searchParams.set("utm_medium", "bio_hub");
-            u.searchParams.set("utm_campaign", ch + "_1tap_unlock");
+            u.searchParams.set("utm_source", refSrc || "youtube");
+            u.searchParams.set("utm_medium", refMed || "bio_hub");
+            u.searchParams.set("utm_campaign", (pageParams.get("utm_campaign") || (ch + "_1tap_unlock")) + (refVid ? "_" + refVid : ""));
+            u.searchParams.set("referrer", "shorts_studio_" + ch + (refVid ? "_" + refVid : (refSrc ? "_" + refSrc : "")));
             window.open(u.toString(), "_blank", "noopener");
           } catch (e) {
             window.open(gumBase, "_blank", "noopener");

@@ -253,6 +253,8 @@
 
     
 
+    
+
     <section class="card" id="reader-email-club"><h2 class="section-title">Direct Reader Email List &amp; Free Breakdowns</h2><p class="sub" style="margin-bottom:8px;">Stay directly connected off-platform — receive new visual science breakdowns, free 4K wallpaper drops, and study notes straight in your inbox.</p><form class="instant-unlock-form" data-channel="ch5" data-gumroad-free="https://wongu.gumroad.com/l/5-second-ai-starter-free" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px;"><input type="email" name="email" required autocomplete="email" placeholder="Enter your best email for instant $0 unlock..." style="flex:1 1 230px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid rgba(15,23,42,.18);font-size:14px;background:#fff;color:#0f172a;" /><button type="submit" class="sponsor-btn" style="border:none;cursor:pointer;min-height:44px;">⚡ Instant $0 Unlock + Weekly Blueprints</button><div class="instant-unlock-status" aria-live="polite" style="flex:1 0 100%;font-size:12.5px;color:#0f766e;"></div></form><div class="social-row"><a class="social-btn" href="/shorts-studio-app/links/contact/?channel=ch5&amp;tier=newsletter&amp;subject=Join+Reader+Email+Club+%E2%80%94+Abyssal+Survival+%28CH5%29">Prefer direct desk? Contact Hub →</a></div></section>
 
     <section class="card">
@@ -262,11 +264,15 @@
     </section>
 
     <div class="foot">
-      <a href="/shorts-studio-app/links/">Explore All 6 Creator Channels</a> &middot; <a href="/shorts-studio-app/articles/">Research Articles</a> &middot; <a href="/shorts-studio-app/tiktok-app/">Shorts Studio Creator Workbench</a>
+      <a href="/shorts-studio-app/lab/">Interactive Labs</a> &middot; <a href="/shorts-studio-app/links/">Explore All 6 Creator Channels</a> &middot; <a href="/shorts-studio-app/articles/">Research Articles</a> &middot; <a href="/shorts-studio-app/tiktok-app/">Shorts Studio Creator Workbench</a>
     </div>
   </main>
   <script>
   (function() {
+    var pageParams = new URLSearchParams(window.location.search || "");
+    var refSrc = (pageParams.get("src") || pageParams.get("utm_source") || "youtube").trim();
+    var refVid = (pageParams.get("vid") || "").trim();
+    var refMed = (pageParams.get("utm_medium") || "bio_hub").trim();
     document.querySelectorAll(".instant-unlock-form").forEach(function(form) {
       form.addEventListener("submit", function(ev) {
         ev.preventDefault();
@@ -293,9 +299,10 @@
             var u = new URL(gumBase);
             u.searchParams.set("wanted", "true");
             u.searchParams.set("email", em);
-            u.searchParams.set("utm_source", "youtube");
-            u.searchParams.set("utm_medium", "bio_hub");
-            u.searchParams.set("utm_campaign", ch + "_1tap_unlock");
+            u.searchParams.set("utm_source", refSrc || "youtube");
+            u.searchParams.set("utm_medium", refMed || "bio_hub");
+            u.searchParams.set("utm_campaign", (pageParams.get("utm_campaign") || (ch + "_1tap_unlock")) + (refVid ? "_" + refVid : ""));
+            u.searchParams.set("referrer", "shorts_studio_" + ch + (refVid ? "_" + refVid : (refSrc ? "_" + refSrc : "")));
             window.open(u.toString(), "_blank", "noopener");
           } catch (e) {
             window.open(gumBase, "_blank", "noopener");

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2-Second Dark-Mode 1080p SEC &amp; AI Chart Studio | Apex Data-Doc Lab</title>
+  <link rel="canonical" href="https://stevenwong0731.github.io/shorts-studio-app/lab/datadoc/" />
+  <meta name="description" content="Zero After Effects dark-mode 1080p SEC margin waterfall &amp; AI workflow chart studio. Edit 4 numbers, export 1920x1080 or 1080x1920 PNGs in 2 seconds, and grab the free offline Python renderer." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Apex Data-Doc 2-Second Dark-Mode 1080p Chart Studio", "url": "https://stevenwong0731.github.io/shorts-studio-app/lab/datadoc/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web Browser (HTML5 Canvas) + Offline Python", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <style>
+    :root { --bg:#080f1e; --panel:#111c33; --border:rgba(148,163,184,.24); --text:#f8fafc; --muted:#94a3b8; --cyan:#38e0ff; --emerald:#34d399; --gold:#ffd447; --coral:#ff5c6c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",sans-serif; background:radial-gradient(circle at top,#132344 0%,#080f1e 60%); color:var(--text); }
+    .wrap { max-width:980px; margin:0 auto; padding:16px 14px 48px; }
+    .topbar { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:14px; font-size:13px; }
+    .topbar a { color:var(--cyan); text-decoration:none; font-weight:600; }
+    .panel { background:rgba(17,28,51,.9); border:1px solid var(--border); border-radius:18px; padding:16px; margin-bottom:14px; }
+    h1 { margin:6px 0; font-size:24px; line-height:1.25; }
+    .sub { margin:0 0 12px; color:var(--muted); font-size:14px; line-height:1.55; }
+    .preset-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .preset-btn { padding:8px 13px; border-radius:999px; border:1px solid var(--border); background:#0c1528; color:var(--text); font-size:12.5px; font-weight:700; cursor:pointer; }
+    .preset-btn.active { border-color:var(--cyan); color:var(--cyan); background:rgba(56,224,255,.14); }
+    .grid { display:grid; grid-template-columns:1fr; gap:14px; }
+    @media (min-width:780px) { .grid { grid-template-columns:1.25fr 0.95fr; } }
+    canvas { width:100%; border-radius:14px; border:1px solid rgba(56,224,255,.32); background:#070d1a; display:block; }
+    .field { margin-bottom:9px; }
+    .field label { display:block; font-size:11.5px; color:var(--muted); margin-bottom:3px; font-weight:700; text-transform:uppercase; }
+    .field input { width:100%; padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:#080f1e; color:#f8fafc; font-size:13.5px; }
+    .bar-row { display:grid; grid-template-columns:1.4fr 0.8fr; gap:8px; margin-bottom:7px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 15px; border-radius:12px; border:none; font-weight:800; font-size:13.5px; cursor:pointer; text-decoration:none; }
+    .btn-cyan { background:linear-gradient(135deg,#38e0ff,#2563eb); color:#04111f; }
+    .btn-emerald { background:linear-gradient(135deg,#34d399,#059669); color:#031b12; }
+    .btn-ghost { background:#0c1528; border:1px solid var(--border); color:var(--text); }
+    .foot { text-align:center; font-size:12.5px; color:var(--muted); margin-top:18px; }
+    .foot a { color:var(--cyan); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div><a href="/shorts-studio-app/lab/">&#8592; Interactive Labs</a> &middot; <a href="/shorts-studio-app/b2b/">B2B Data-Doc Studio</a> &middot; <a href="/shorts-studio-app/links/ch4/">@5SecondAITest</a> &middot; <a href="/shorts-studio-app/links/ch3/">@HiddenPriceTagLab</a></div>
+    </div>
+
+    <section class="panel">
+      <div style="font-size:12px;font-weight:800;color:var(--emerald);letter-spacing:.04em;">APEX DATA-DOC BROWSER STUDIO &middot; ZERO AFTER EFFECTS &middot; ZERO INSTALL</div>
+      <h1>2-Second Dark-Mode 1080p SEC &amp; AI Chart Studio</h1>
+      <p class="sub">Pick a verified preset or type your own 4 metrics below — render crisp broadcast-grade 16:9 or 9:16 PNG charts right in your browser, then grab our standalone offline Python engine ($0+).</p>
+
+      <div class="preset-row" id="preset-row">
+        <button type="button" class="preset-btn active" data-preset="sec">Costco 3.8% SEC Margin</button>
+        <button type="button" class="preset-btn" data-preset="nvidia">NVIDIA 75% AI Margin</button>
+        <button type="button" class="preset-btn" data-preset="python">After Effects 15h vs Python 2s</button>
+        <button type="button" class="preset-btn" data-preset="saas">SaaS Decoy Pricing AOV</button>
+      </div>
+
+      <div class="grid">
+        <div>
+          <canvas id="chart-canvas" width="960" height="540"></canvas>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+            <button type="button" class="btn btn-cyan" id="btn-export-169">⬇ Export 1920&times;1080 PNG (16:9)</button>
+            <button type="button" class="btn btn-emerald" id="btn-export-916">⬇ Export 1080&times;1920 PNG (Shorts 9:16)</button>
+          </div>
+        </div>
+        <div>
+          <div class="field"><label for="inp-kicker">Top Kicker Badge</label><input id="inp-kicker" type="text" /></div>
+          <div class="field"><label for="inp-title">Chart Headline</label><input id="inp-title" type="text" /></div>
+          <div class="field"><label for="inp-unit">Unit Suffix (e.g. %, hrs, $)</label><input id="inp-unit" type="text" /></div>
+          <div id="rows-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" style="border:1.5px solid rgba(56,224,255,.42);background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(37,99,235,.15));">
+      <h2 style="margin:0 0 6px;font-size:18px;">⚡ Unlock Full Offline Python 1080p Engine ($0+) + Automated Batch Video Kit</h2>
+      <p class="sub">Want animated 24fps MP4s from CSV/JSON with zero API keys? Enter your email for instant 1-tap download of <code>Apex_DataDoc_Tier0_Free_1080p_Chart_Kit.zip</code> + pre-filled Gumroad $0+ checkout.</p>
+      <form class="instant-unlock-form" id="datadoc-unlock-form" data-channel="lab_datadoc" data-gumroad-free="https://wongu.gumroad.com/l/apex-datadoc-free-renderer" data-direct-zip="/shorts-studio-app/b2b/assets/Apex_DataDoc_Tier0_Free_1080p_Chart_Kit.zip" style="display:flex;flex-wrap:wrap;gap:8px;">
+        <input type="email" name="email" required autocomplete="email" placeholder="Enter your work or creator email for instant $0 Python kit..." style="flex:1 1 250px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid rgba(56,224,255,.38);background:#080f1e;color:#f8fafc;font-size:14px;" />
+        <button type="submit" class="btn btn-emerald">⚡ Instant $0 Python Kit + .zip Download</button>
+        <div class="instant-unlock-status" aria-live="polite" style="flex:1 0 100%;font-size:13px;color:var(--emerald);"></div>
+      </form>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+        <a class="btn btn-ghost" href="https://wongu.gumroad.com/l/5-second-ai-playbook" target="_blank" rel="noopener">Get $29 Complete Automation Pack &#8599;</a>
+        <a class="btn btn-ghost" href="https://wongu.gumroad.com/l/50-brand-playbooks" target="_blank" rel="noopener">Get $29 50-Brand SEC Playbook &#8599;</a>
+        <a class="btn btn-ghost" href="/shorts-studio-app/b2b/#book">Book $149 Pilot / $499 Custom B2B Data-Doc &rarr;</a>
+      </div>
+    </section>
+
+    <div class="foot">
+      <a href="/shorts-studio-app/articles/lf005-zero-ae-python-charts/">LF005 Python Charts Deep Dive</a> &middot;
+      <a href="/shorts-studio-app/articles/lf003-retail-margin-paradox/">LF003 Costco 3.8% SEC Math</a> &middot;
+      <a href="/shorts-studio-app/b2b/">B2B Portfolio</a>
+    </div>
+  </main>
+  <script>
+  (function() {
+    var qs = new URLSearchParams(window.location.search || "");
+    var PRESETS = {
+      sec: {
+        kicker: "AUDITED SEC 10-K OPERATING MARGIN (%)",
+        title: "Costco 3.8% vs Apple vs Nvidia Profit Engine",
+        unit: "%",
+        rows: [
+          { label: "Costco (COST)", val: 3.8, color: "#ffd447" },
+          { label: "Walmart (WMT)", val: 4.3, color: "#94a3b8" },
+          { label: "Apple (AAPL)", val: 31.5, color: "#38e0ff" },
+          { label: "Nvidia (NVDA)", val: 62.4, color: "#34d399" }
+        ]
+      },
+      nvidia: {
+        kicker: "AI INFRASTRUCTURE GROSS MARGIN BENCHMARK",
+        title: "NVIDIA 75% Gross Margin vs Hardware Peers",
+        unit: "%",
+        rows: [
+          { label: "NVIDIA Data Center", val: 75.0, color: "#34d399" },
+          { label: "TSMC Foundry", val: 54.4, color: "#38e0ff" },
+          { label: "AMD Compute", val: 49.0, color: "#ffd447" },
+          { label: "Traditional Server OEM", val: 21.5, color: "#ff5c6c" }
+        ]
+      },
+      python: {
+        kicker: "CREATOR WORKFLOW BENCHMARK · MINUTES PER 1080P CHART",
+        title: "15 Hours in After Effects vs 2 Seconds in Python",
+        unit: " min",
+        rows: [
+          { label: "After Effects Manual", val: 900, color: "#ff5c6c" },
+          { label: "Premiere Keyframes", val: 240, color: "#f59e0b" },
+          { label: "Web SaaS Template", val: 45, color: "#ffd447" },
+          { label: "Apex Python Script", val: 0.03, color: "#34d399" }
+        ]
+      },
+      saas: {
+        kicker: "GOOD-BETTER-BEST DECOY PRICING LIFT ($ AOV)",
+        title: "How 3-Tier Decoy Pricing Doubles Revenue",
+        unit: "$",
+        rows: [
+          { label: "Single $9 Entry Tier", val: 9, color: "#94a3b8" },
+          { label: "2-Tier Basic + Pro", val: 19, color: "#ffd447" },
+          { label: "3-Tier Decoy Anchor", val: 49, color: "#38e0ff" },
+          { label: "Pro + $149 B2B Sprint", val: 129, color: "#34d399" }
+        ]
+      }
+    };
+    var initKey = (qs.get("preset") || "sec").toLowerCase();
+    if (!PRESETS[initKey]) initKey = "sec";
+    var state = JSON.parse(JSON.stringify(PRESETS[initKey]));
+
+    function buildInputs() {
+      document.getElementById("inp-kicker").value = state.kicker;
+      document.getElementById("inp-title").value = state.title;
+      document.getElementById("inp-unit").value = state.unit;
+      var box = document.getElementById("rows-box");
+      box.innerHTML = "";
+      state.rows.forEach(function(r, idx) {
+        var div = document.createElement("div");
+        div.className = "bar-row";
+        var lInp = document.createElement("input");
+        lInp.value = r.label;
+        lInp.placeholder = "Metric label";
+        lInp.oninput = function() { state.rows[idx].label = lInp.value; drawPreview(); };
+        var vInp = document.createElement("input");
+        vInp.type = "number";
+        vInp.step = "any";
+        vInp.value = r.val;
+        vInp.oninput = function() { state.rows[idx].val = parseFloat(vInp.value) || 0; drawPreview(); };
+        div.appendChild(lInp);
+        div.appendChild(vInp);
+        box.appendChild(div);
+      });
+    }
+
+    function renderChart(ctx, W, H) {
+      var isVert = H > W;
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, "#101a30");
+      g.addColorStop(1, "#090f1d");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = "rgba(148,178,220,0.10)";
+      ctx.lineWidth = 1;
+      var step = isVert ? 90 : 80;
+      for (var x = 0; x < W; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (var y = 0; y < H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      var padX = isVert ? 74 : 76;
+      var topY = isVert ? 180 : 72;
+      ctx.fillStyle = "#38e0ff";
+      ctx.font = "800 " + (isVert ? 28 : 22) + "px ui-monospace,monospace";
+      ctx.fillText(state.kicker || "APEX DATA-DOC STUDIO", padX, topY);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "800 " + (isVert ? 54 : 42) + "px -apple-system,sans-serif";
+      ctx.fillText((state.title || "Dark-Mode Chart").slice(0, isVert ? 34 : 52), padX, topY + (isVert ? 72 : 56));
+
+      var maxV = 1;
+      state.rows.forEach(function(r) { if (Math.abs(r.val) > maxV) maxV = Math.abs(r.val); });
+      var startY = isVert ? 420 : 195;
+      var rowGap = isVert ? 270 : 76;
+      var barMaxW = W - padX * 2 - (isVert ? 0 : 250);
+
+      state.rows.forEach(function(r, i) {
+        var ry = startY + i * rowGap;
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "700 " + (isVert ? 36 : 24) + "px -apple-system,sans-serif";
+        ctx.fillText(r.label, padX, ry);
+
+        var bx = isVert ? padX : padX + 240;
+        var by = isVert ? ry + 26 : ry - 26;
+        var bh = isVert ? 68 : 38;
+        ctx.fillStyle = "rgba(30,41,59,0.75)";
+        ctx.fillRect(bx, by, barMaxW, bh);
+
+        var bw = Math.max(16, Math.round((Math.abs(r.val) / maxV) * barMaxW));
+        ctx.fillStyle = r.color || "#38e0ff";
+        ctx.fillRect(bx, by, bw, bh);
+
+        var vTxt = (state.unit === "$" ? "$" + r.val : r.val + (state.unit || ""));
+        ctx.fillStyle = "#ffd447";
+        ctx.font = "900 " + (isVert ? 42 : 26) + "px ui-monospace,monospace";
+        ctx.fillText(vTxt, isVert ? padX : Math.min(W - 140, bx + bw + 14), isVert ? by + bh + 54 : ry + 2);
+      });
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 " + (isVert ? 24 : 18) + "px ui-monospace,monospace";
+      ctx.fillText("APEX DATA-DOC STUDIO · FREE PYTHON ENGINE · stevenwong0731.github.io/shorts-studio-app/lab/datadoc/", padX, H - (isVert ? 80 : 32));
+    }
+
+    var cvs = document.getElementById("chart-canvas");
+    var ctx = cvs.getContext("2d");
+    function drawPreview() { renderChart(ctx, cvs.width, cvs.height); }
+
+    document.getElementById("inp-kicker").oninput = function(e) { state.kicker = e.target.value; drawPreview(); };
+    document.getElementById("inp-title").oninput = function(e) { state.title = e.target.value; drawPreview(); };
+    document.getElementById("inp-unit").oninput = function(e) { state.unit = e.target.value; drawPreview(); };
+
+    document.querySelectorAll(".preset-btn").forEach(function(btn) {
+      if (btn.getAttribute("data-preset") === initKey) btn.classList.add("active"); else btn.classList.remove("active");
+      btn.addEventListener("click", function() {
+        var pk = btn.getAttribute("data-preset");
+        if (!PRESETS[pk]) return;
+        document.querySelectorAll(".preset-btn").forEach(function(x) { x.classList.remove("active"); });
+        btn.classList.add("active");
+        state = JSON.parse(JSON.stringify(PRESETS[pk]));
+        buildInputs();
+        drawPreview();
+      });
+    });
+
+    function exportSize(w, h, tag) {
+      var off = document.createElement("canvas");
+      off.width = w; off.height = h;
+      renderChart(off.getContext("2d"), w, h);
+      var a = document.createElement("a");
+      a.download = "apex_datadoc_" + tag + "_" + w + "x" + h + ".png";
+      a.href = off.toDataURL("image/png");
+      a.click();
+    }
+    document.getElementById("btn-export-169").onclick = function() { exportSize(1920, 1080, "16x9"); };
+    document.getElementById("btn-export-916").onclick = function() { exportSize(1080, 1920, "shorts_9x16"); };
+
+    var form = document.getElementById("datadoc-unlock-form");
+    form.addEventListener("submit", function(ev) {
+      ev.preventDefault();
+      var inp = form.querySelector('input[type="email"]');
+      var st = form.querySelector(".instant-unlock-status");
+      var em = (inp && inp.value ? inp.value : "").trim();
+      if (!em || em.indexOf("@") < 1 || em.indexOf(".") < 3) {
+        if (st) st.textContent = "Please enter a valid email address.";
+        return;
+      }
+      var zipUrl = form.getAttribute("data-direct-zip") || "";
+      var gumBase = form.getAttribute("data-gumroad-free") || "";
+      if (zipUrl) {
+        var dl = document.createElement("a");
+        dl.href = zipUrl; dl.setAttribute("download", "");
+        document.body.appendChild(dl); dl.click(); document.body.removeChild(dl);
+      }
+      if (gumBase) {
+        try {
+          var u = new URL(gumBase);
+          u.searchParams.set("wanted", "true");
+          u.searchParams.set("email", em);
+          u.searchParams.set("utm_source", qs.get("src") || qs.get("utm_source") || "youtube");
+          u.searchParams.set("utm_medium", "interactive_lab");
+          u.searchParams.set("utm_campaign", "lab_datadoc_" + (qs.get("vid") || "studio"));
+          u.searchParams.set("referrer", "shorts_studio_lab_datadoc_" + (qs.get("vid") || qs.get("src") || "studio"));
+          window.open(u.toString(), "_blank", "noopener");
+        } catch (e) {
+          window.open(gumBase, "_blank", "noopener");
+        }
+      }
+      if (st) st.textContent = "✅ Download started! Pre-filled $0 Apex Data-Doc Renderer checkout opened for " + em + ".";
+    });
+
+    buildInputs();
+    drawPreview();
+  })();
+  </script>
+</body>
+</html>
