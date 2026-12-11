@@ -170,6 +170,7 @@
 
     function renderChart(ctx, W, H) {
       var isVert = H > W;
+      var s = isVert ? (W / 1080) : (W / 960);
       var g = ctx.createLinearGradient(0, 0, 0, H);
       g.addColorStop(0, "#101a30");
       g.addColorStop(1, "#090f1d");
@@ -177,52 +178,54 @@
       ctx.fillRect(0, 0, W, H);
 
       ctx.strokeStyle = "rgba(148,178,220,0.10)";
-      ctx.lineWidth = 1;
-      var step = isVert ? 90 : 80;
+      ctx.lineWidth = Math.max(1, Math.round(s));
+      var step = Math.round((isVert ? 90 : 80) * s);
       for (var x = 0; x < W; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
       for (var y = 0; y < H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-      var padX = isVert ? 74 : 76;
-      var topY = isVert ? 180 : 72;
+      var padX = Math.round((isVert ? 74 : 58) * s);
+      var topY = Math.round((isVert ? 180 : 66) * s);
       ctx.fillStyle = "#38e0ff";
-      ctx.font = "800 " + (isVert ? 28 : 22) + "px ui-monospace,monospace";
+      ctx.font = "800 " + Math.round((isVert ? 28 : 18) * s) + "px ui-monospace,monospace";
       ctx.fillText(state.kicker || "APEX DATA-DOC STUDIO", padX, topY);
 
       ctx.fillStyle = "#f8fafc";
-      ctx.font = "800 " + (isVert ? 54 : 42) + "px -apple-system,sans-serif";
-      ctx.fillText((state.title || "Dark-Mode Chart").slice(0, isVert ? 34 : 52), padX, topY + (isVert ? 72 : 56));
+      ctx.font = "800 " + Math.round((isVert ? 54 : 34) * s) + "px -apple-system,sans-serif";
+      ctx.fillText((state.title || "Dark-Mode Chart").slice(0, isVert ? 34 : 50), padX, topY + Math.round((isVert ? 72 : 48) * s));
 
       var maxV = 1;
       state.rows.forEach(function(r) { if (Math.abs(r.val) > maxV) maxV = Math.abs(r.val); });
-      var startY = isVert ? 420 : 195;
-      var rowGap = isVert ? 270 : 76;
-      var barMaxW = W - padX * 2 - (isVert ? 0 : 250);
+      var startY = Math.round((isVert ? 420 : 188) * s);
+      var rowGap = Math.round((isVert ? 270 : 78) * s);
+      var labelColW = isVert ? 0 : Math.round(235 * s);
+      var valColW = isVert ? 0 : Math.round(135 * s);
+      var barMaxW = Math.max(60, W - padX * 2 - labelColW - valColW);
 
       state.rows.forEach(function(r, i) {
         var ry = startY + i * rowGap;
         ctx.fillStyle = "#cbd5e1";
-        ctx.font = "700 " + (isVert ? 36 : 24) + "px -apple-system,sans-serif";
-        ctx.fillText(r.label, padX, ry);
+        ctx.font = "700 " + Math.round((isVert ? 36 : 20) * s) + "px -apple-system,sans-serif";
+        ctx.fillText(String(r.label || "").slice(0, isVert ? 28 : 22), padX, ry);
 
-        var bx = isVert ? padX : padX + 240;
-        var by = isVert ? ry + 26 : ry - 26;
-        var bh = isVert ? 68 : 38;
+        var bx = isVert ? padX : padX + labelColW;
+        var by = isVert ? ry + Math.round(26 * s) : ry - Math.round(23 * s);
+        var bh = Math.round((isVert ? 68 : 34) * s);
         ctx.fillStyle = "rgba(30,41,59,0.75)";
         ctx.fillRect(bx, by, barMaxW, bh);
 
-        var bw = Math.max(16, Math.round((Math.abs(r.val) / maxV) * barMaxW));
+        var bw = Math.max(Math.round(14 * s), Math.round((Math.abs(r.val) / maxV) * barMaxW));
         ctx.fillStyle = r.color || "#38e0ff";
         ctx.fillRect(bx, by, bw, bh);
 
         var vTxt = (state.unit === "$" ? "$" + r.val : r.val + (state.unit || ""));
         ctx.fillStyle = "#ffd447";
-        ctx.font = "900 " + (isVert ? 42 : 26) + "px ui-monospace,monospace";
-        ctx.fillText(vTxt, isVert ? padX : Math.min(W - 140, bx + bw + 14), isVert ? by + bh + 54 : ry + 2);
+        ctx.font = "900 " + Math.round((isVert ? 42 : 22) * s) + "px ui-monospace,monospace";
+        ctx.fillText(vTxt, isVert ? padX : bx + bw + Math.round(14 * s), isVert ? by + bh + Math.round(54 * s) : ry + Math.round(2 * s));
       });
 
       ctx.fillStyle = "#64748b";
-      ctx.font = "600 " + (isVert ? 24 : 18) + "px ui-monospace,monospace";
-      ctx.fillText("APEX DATA-DOC STUDIO · FREE PYTHON ENGINE · stevenwong0731.github.io/shorts-studio-app/lab/datadoc/", padX, H - (isVert ? 80 : 32));
+      ctx.font = "600 " + Math.round((isVert ? 22 : 14) * s) + "px ui-monospace,monospace";
+      ctx.fillText("APEX DATA-DOC STUDIO · FREE 1080P CHART ENGINE · /lab/datadoc/", padX, H - Math.round((isVert ? 76 : 28) * s));
     }
 
     var cvs = document.getElementById("chart-canvas");
