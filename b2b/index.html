@@ -174,9 +174,14 @@
     <section class="panel" id="apex-datadoc-tier0">
       <div class="kicker" style="margin-bottom:8px;">FREE TIER-0 CREATOR &amp; ANALYST SHOVEL &middot; $0+</div>
       <h2>1-File Python 1080p Dark-Mode Chart Renderer (Zero After Effects)</h2>
-      <p class="sub">Want to test our deterministic motion-data look on your own laptop in 2 seconds? Download our standalone Python + Pillow kit (<code>chart_plate_demo.py</code>, 3 SEC &amp; telemetry JSON presets, 3 pre-rendered 1920&times;1080 plates, and our 12-Point Retention Rubric — zero API keys required).</p>
-      <div class="cta-row" style="margin-top:14px;">
-        <a class="btn btn-emerald" href="/shorts-studio-app/b2b/assets/Apex_DataDoc_Tier0_Free_1080p_Chart_Kit.zip" download>Download Free Python 1080p Chart Kit (.zip · $0) &darr;</a>
+      <p class="sub">Want to test our deterministic motion-data look on your own laptop in 2 seconds? Enter your email for instant 1-tap download of our standalone Python + Pillow kit (<code>chart_plate_demo.py</code>, 3 SEC &amp; telemetry JSON presets, 3 pre-rendered 1920&times;1080 plates, and our 12-Point Retention Rubric — zero API keys required).</p>
+      <form class="instant-unlock-form" data-channel="b2b_tier0" data-gumroad-free="https://wongu.gumroad.com/l/5-second-ai-starter-free" data-direct-zip="/shorts-studio-app/b2b/assets/Apex_DataDoc_Tier0_Free_1080p_Chart_Kit.zip" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+        <input type="email" name="email" required autocomplete="email" placeholder="Enter your work or creator email for instant $0 kit unlock..." style="flex:1 1 260px;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid rgba(56,224,255,.35);background:rgba(15,23,42,.85);color:#f8fafc;font-size:14px;" />
+        <button type="submit" class="btn btn-emerald" style="border:none;cursor:pointer;">&#9889; Instant $0 Kit Download + Blueprints</button>
+        <div class="instant-unlock-status" aria-live="polite" style="flex:1 0 100%;font-size:13px;color:var(--emerald);"></div>
+      </form>
+      <div class="cta-row" style="margin-top:12px;">
+        <a class="btn btn-ghost" href="/shorts-studio-app/b2b/assets/Apex_DataDoc_Tier0_Free_1080p_Chart_Kit.zip" download>Direct .zip Download (Apex_DataDoc_Tier0_Free_1080p_Chart_Kit.zip) &darr;</a>
         <a class="btn btn-cyan" href="https://wongu.gumroad.com/l/5-second-ai-playbook" target="_blank" rel="noopener">Get $29 Complete Automation Pack &#8599;</a>
         <a class="btn btn-ghost" href="#book">Book $149 Pilot / $499 Turnkey Video &rarr;</a>
       </div>
@@ -388,6 +393,44 @@ Best regards,</pre>
         ta.value = payload; document.body.appendChild(ta); ta.select();
         document.execCommand("copy"); document.body.removeChild(ta); markCopied();
       }
+    });
+
+    document.querySelectorAll(".instant-unlock-form").forEach(function(form) {
+      form.addEventListener("submit", function(ev) {
+        ev.preventDefault();
+        var inp = form.querySelector('input[type="email"]');
+        var st = form.querySelector(".instant-unlock-status");
+        var em = (inp && inp.value ? inp.value : "").trim();
+        if (!em || em.indexOf("@") < 1 || em.indexOf(".") < 3) {
+          if (st) st.textContent = "Please enter a valid email address.";
+          return;
+        }
+        var ch = form.getAttribute("data-channel") || "b2b_tier0";
+        var zipUrl = form.getAttribute("data-direct-zip") || "";
+        var gumBase = form.getAttribute("data-gumroad-free") || "";
+        if (zipUrl) {
+          var dl = document.createElement("a");
+          dl.href = zipUrl;
+          dl.setAttribute("download", "");
+          document.body.appendChild(dl);
+          dl.click();
+          document.body.removeChild(dl);
+        }
+        if (gumBase) {
+          try {
+            var u = new URL(gumBase);
+            u.searchParams.set("wanted", "true");
+            u.searchParams.set("email", em);
+            u.searchParams.set("utm_source", "youtube");
+            u.searchParams.set("utm_medium", "b2b_hub");
+            u.searchParams.set("utm_campaign", ch + "_1tap_unlock");
+            window.open(u.toString(), "_blank", "noopener");
+          } catch (e) {
+            window.open(gumBase, "_blank", "noopener");
+          }
+        }
+        if (st) st.textContent = "Download started! Pre-filled $0 starter pack also opened for " + em + ".";
+      });
     });
   })();
   </script>

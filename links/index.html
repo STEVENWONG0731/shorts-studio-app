@@ -259,5 +259,46 @@
       <a href="/shorts-studio-app/articles/">Research Articles</a> &middot; <a href="/shorts-studio-app/b2b/">B2B Portfolio &amp; Showreel</a> &middot; <a href="/shorts-studio-app/links/ch1/cosmic-visual-atlas/">Cosmic Visual Atlas (ZH)</a> &middot; <a href="/shorts-studio-app/links/ch2/extreme-physics-notes/">Physics Reference Notes</a> &middot; <a href="/shorts-studio-app/links/ch3/50-brand-playbooks/">Brand Playbook</a> &middot; <a href="/shorts-studio-app/links/ch4/50-ai-templates/">AI Playbook</a> &middot; <a href="/shorts-studio-app/links/contact/">B2B Studio &amp; Contact Desk</a> &middot; <a href="/shorts-studio-app/tiktok-app/">Shorts Studio Creator Workbench</a> &middot; <a href="/shorts-studio-app/tiktok-app/privacy/">Privacy Policy</a> &middot; <a href="/shorts-studio-app/tiktok-app/terms/">Terms of Service</a>
     </div>
   </main>
+  <script>
+  (function() {
+    document.querySelectorAll(".instant-unlock-form").forEach(function(form) {
+      form.addEventListener("submit", function(ev) {
+        ev.preventDefault();
+        var inp = form.querySelector('input[type="email"]');
+        var st = form.querySelector(".instant-unlock-status");
+        var em = (inp && inp.value ? inp.value : "").trim();
+        if (!em || em.indexOf("@") < 1 || em.indexOf(".") < 3) {
+          if (st) st.textContent = "Please enter a valid email address.";
+          return;
+        }
+        var ch = form.getAttribute("data-channel") || "hub";
+        var zipUrl = form.getAttribute("data-direct-zip") || "";
+        var gumBase = form.getAttribute("data-gumroad-free") || "";
+        if (zipUrl) {
+          var dl = document.createElement("a");
+          dl.href = zipUrl;
+          dl.setAttribute("download", "");
+          document.body.appendChild(dl);
+          dl.click();
+          document.body.removeChild(dl);
+        }
+        if (gumBase) {
+          try {
+            var u = new URL(gumBase);
+            u.searchParams.set("wanted", "true");
+            u.searchParams.set("email", em);
+            u.searchParams.set("utm_source", "youtube");
+            u.searchParams.set("utm_medium", "bio_hub");
+            u.searchParams.set("utm_campaign", ch + "_1tap_unlock");
+            window.open(u.toString(), "_blank", "noopener");
+          } catch (e) {
+            window.open(gumBase, "_blank", "noopener");
+          }
+        }
+        if (st) st.textContent = "Unlocked! Pre-filled $0 checkout opened for " + em + (zipUrl ? " + direct .zip download started." : ".");
+      });
+    });
+  })();
+  </script>
 </body>
 </html>
