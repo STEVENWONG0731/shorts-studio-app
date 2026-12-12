@@ -14,8 +14,9 @@
     .wrap { max-width:920px; margin:0 auto; padding:16px 14px 48px; }
     .topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; font-size:13px; }
     .topbar a { color:var(--cyan); text-decoration:none; font-weight:600; }
-    .lang-btn { border:1px solid var(--border); background:rgba(30,41,59,.85); color:var(--text); border-radius:999px; padding:7px 14px; font-weight:700; cursor:pointer; }
+    .lang-btn { border:1px solid var(--border); background:rgba(30,41,59,.85); color:var(--text); border-radius:999px; padding:7px 14px; font-weight:700; cursor:pointer; touch-action:manipulation; min-block-size:36px; }
     .panel { background:rgba(15,23,42,.88); border:1px solid var(--border); border-radius:18px; padding:16px; margin-bottom:14px; box-shadow:0 16px 40px rgba(0,0,0,.32); }
+    .panel-deferred { content-visibility:auto; contain-intrinsic-size:auto none auto 340px; }
     h1 { margin:6px 0 6px; font-size:24px; line-height:1.25; }
     .sub { margin:0 0 12px; color:var(--muted); font-size:14px; line-height:1.55; }
     .grid { display:grid; grid-template-columns:1fr; gap:14px; }
@@ -23,21 +24,31 @@
     canvas { width:100%; border-radius:14px; border:1px solid rgba(56,224,255,.28); background:#050914; display:block; }
     .controls label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; font-weight:600; }
     .suit-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px; }
-    .suit-btn { padding:9px 10px; border-radius:12px; border:1px solid var(--border); background:#111c33; color:var(--text); font-size:12.5px; font-weight:700; cursor:pointer; text-align:left; }
+    .suit-btn { padding:9px 10px; border-radius:12px; border:1px solid var(--border); background:#111c33; color:var(--text); font-size:12.5px; font-weight:700; cursor:pointer; text-align:left; touch-action:manipulation; min-block-size:44px; }
     .suit-btn.active { border-color:var(--cyan); background:rgba(56,224,255,.15); color:var(--cyan); }
     .kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
     .kpi { background:#0b1325; border:1px solid var(--border); border-radius:12px; padding:10px; }
     .kpi-lbl { font-size:11px; color:var(--muted); text-transform:uppercase; }
     .kpi-val { font-size:18px; font-weight:800; margin-top:3px; color:var(--gold); font-variant-numeric:tabular-nums; }
     .world-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(138px,1fr)); gap:8px; margin-top:10px; }
-    .world-btn { padding:10px 9px; border-radius:12px; border:1px solid var(--border); background:#111c33; color:var(--text); font-size:12.5px; font-weight:700; cursor:pointer; text-align:left; }
+    .world-btn { padding:10px 9px; border-radius:12px; border:1px solid var(--border); background:#111c33; color:var(--text); font-size:12.5px; font-weight:700; cursor:pointer; text-align:left; touch-action:manipulation; min-block-size:44px; }
     .world-btn.active { border-color:var(--cyan); background:rgba(56,224,255,.18); }
     .world-btn.locked { opacity:.76; border-style:dashed; border-color:rgba(255,212,71,.45); }
-    .cta-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:11px 16px; border-radius:12px; border:none; font-weight:800; font-size:13.5px; cursor:pointer; text-decoration:none; }
+    .cta-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:11px 16px; border-radius:12px; border:none; font-weight:800; font-size:13.5px; cursor:pointer; text-decoration:none; touch-action:manipulation; min-inline-size:44px; min-block-size:44px; }
     .btn-cyan { background:linear-gradient(135deg,#38e0ff,#2563eb); color:#04111f; }
     .btn-gold { background:linear-gradient(135deg,#ffd447,#f59e0b); color:#1a1000; }
+    .btn-emerald { background:linear-gradient(135deg,#34d399,#059669); color:#031b12; }
     .btn-ghost { background:rgba(30,41,59,.9); border:1px solid var(--border); color:var(--text); }
+    .share-tip { display:inline-block; font-size:12.5px; color:var(--emerald); font-weight:700; min-height:18px; opacity:0; transition:opacity .15s; }
+    .share-tip.show { opacity:1; }
     .unlock-box { background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(37,99,235,.16)); border:1.5px solid rgba(52,211,153,.45); }
+    .field-hint { display:block; width:100%; font-size:12px; color:var(--muted); margin-bottom:2px; }
+    .field-error { display:none; width:100%; font-size:12.5px; color:var(--coral); font-weight:600; margin-top:2px; }
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    input[type="email"]:is(:user-invalid, .user-invalid-fallback) { border-color:var(--coral) !important; background:rgba(251,113,133,.12) !important; }
+    input[type="email"]:is(:user-valid, .user-valid-fallback):not(.user-invalid-fallback) { border-color:var(--emerald) !important; }
+    .instant-unlock-form:has(input[type="email"]:is(:user-invalid, .user-invalid-fallback)) .field-error { display:block; }
+    @media (prefers-reduced-motion: reduce) { .share-tip { transition:opacity .05s; } }
     .foot { text-align:center; font-size:12.5px; color:var(--muted); margin-top:18px; }
     .foot a { color:var(--cyan); text-decoration:none; }
   </style>
@@ -56,18 +67,21 @@
 
       <div class="grid">
         <div>
-          <canvas id="sim-canvas" width="540" height="420"></canvas>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+          <canvas id="sim-canvas" width="540" height="420" role="img" aria-label="Interactive planetary survival physics canvas"></canvas>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;">
             <button type="button" class="cta-btn btn-cyan" id="btn-export-png">📸 匯出 1080&times;1920 生存報告 PNG</button>
+            <button type="button" class="cta-btn btn-emerald" id="btn-share-challenge">🔗 一鍵分享戰績挑戰</button>
+            <button type="button" class="cta-btn btn-ghost" id="btn-motion-toggle">⏸ 暫停動畫</button>
             <a class="cta-btn btn-ghost" id="btn-upsell-gumroad" href="https://wongu.gumroad.com/l/cosmic-visual-atlas-zh" target="_blank" rel="noopener">🌌 博物館版 4K+300DPI 典藏包 &#8599;</a>
           </div>
+          <span id="cosmic-share-tip" class="share-tip" role="status"></span>
         </div>
         <div class="controls">
           <label for="mass-slider"><span id="lbl-mass">你的地球體重</span>: <strong id="mass-val" style="color:var(--cyan);">70 kg</strong></label>
           <input id="mass-slider" type="range" min="30" max="140" value="70" style="width:100%;accent-color:#38e0ff;" />
 
-          <label id="lbl-suit">防護裝備等級（4 檔切換）</label>
-          <div class="suit-row" id="suit-grid"></div>
+          <div id="lbl-suit" style="font-size:13px;color:var(--muted);margin:10px 0 4px;font-weight:600;">防護裝備等級（4 檔切換）</div>
+          <div class="suit-row" id="suit-grid" role="group" aria-labelledby="lbl-suit"></div>
 
           <div class="kpi-grid">
             <div class="kpi"><div class="kpi-lbl" id="k-surv-lbl">預估生還時間</div><div class="kpi-val" id="k-surv-val">15.0 s</div></div>
@@ -80,7 +94,7 @@
       </div>
     </section>
 
-    <section class="panel">
+    <section class="panel panel-deferred">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <h2 style="margin:0;font-size:17px;" id="worlds-heading">選擇空降星球（前 4 顆免費暢玩 · 其餘 21 顆填信箱 1 秒全解鎖）</h2>
         <span id="unlock-badge" style="font-size:12px;font-weight:700;color:var(--gold);">4 / 25 Unlocked</span>
@@ -88,12 +102,15 @@
       <div class="world-grid" id="world-grid"></div>
     </section>
 
-    <section class="panel unlock-box" id="unlock-panel">
+    <section class="panel panel-deferred unlock-box" id="unlock-panel">
       <h2 style="margin:0 0 6px;font-size:18px;" id="unlock-title">🔓 1 秒免費解鎖全部 25 顆極限星球＋免費領取 $0+ 4K 圖卡入門包</h2>
       <p class="sub" id="unlock-sub" style="margin-bottom:10px;">輸入常用信箱，立即在當前瀏覽器解鎖人馬座 A* 黑洞、木衛二冰下深海、木星金屬氫、磁星等全部 21 顆進階星球，並同步開啟預填好的 $0+ 免費入門包結帳頁。</p>
-      <form class="instant-unlock-form" id="cosmic-unlock-form" data-channel="lab_cosmic" data-gumroad-free="https://wongu.gumroad.com/l/cosmic-visual-atlas-zh?option=k3MBVJgGPHY1eyD9Aroulg%3D%3D" style="display:flex;flex-wrap:wrap;gap:8px;">
-        <input type="email" id="cosmic-unlock-email" name="email" required autocomplete="email" placeholder="輸入常用信箱，免費解鎖全部 25 顆星球..." style="flex:1 1 240px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid rgba(56,224,255,.38);background:#070d1a;color:#f8fafc;font-size:14px;" />
+      <form class="instant-unlock-form" id="cosmic-unlock-form" novalidate data-channel="lab_cosmic" data-gumroad-free="https://wongu.gumroad.com/l/cosmic-visual-atlas-zh?option=k3MBVJgGPHY1eyD9Aroulg%3D%3D" style="display:flex;flex-wrap:wrap;gap:8px;">
+        <label for="cosmic-unlock-email" class="sr-only">Email address to unlock all 25 worlds</label>
+        <span id="cosmic-email-hint" class="field-hint">格式範例：you@example.com（免信用卡、0 元立即領取）</span>
+        <input type="email" id="cosmic-unlock-email" name="email" required pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" autocomplete="email" aria-invalid="false" aria-describedby="cosmic-email-hint" data-error="cosmic-email-error" placeholder="輸入常用信箱，免費解鎖全部 25 顆星球..." style="flex:1 1 240px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid rgba(56,224,255,.38);background:#070d1a;color:#f8fafc;font-size:14px;" />
         <button type="submit" class="cta-btn btn-gold" id="btn-unlock-submit">⚡ 免費解鎖 25 星球＋領 $0 圖卡包</button>
+        <div id="cosmic-email-error" class="field-error"><span role="img" aria-label="Error">❌</span> 請輸入有效信箱格式（如 you@example.com）。</div>
         <div class="instant-unlock-status" aria-live="polite" style="flex:1 0 100%;font-size:13px;color:var(--emerald);"></div>
       </form>
     </section>
@@ -145,9 +162,41 @@
       { id:"parker", mult:18000, zh:"帕克碳複合防熱盾", en:"Parker Carbon Shield" }
     ];
     var curWorld = WORLDS[0];
+    var previewWorldId = "";
+    var reqWorld = (qs.get("world") || "").trim().toLowerCase();
+    if (reqWorld) {
+      for (var wi = 0; wi < WORLDS.length; wi++) {
+        if (WORLDS[wi].id === reqWorld) {
+          curWorld = WORLDS[wi];
+          previewWorldId = WORLDS[wi].id;
+          break;
+        }
+      }
+    }
     var curSuit = SUITS[0];
     var massKg = 70;
     var animT = 0;
+    var reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var motionPaused = reducedMotion;
+    var lastShareTip = "";
+    var shareTipTimer = null;
+
+    function buildAttributedUrl(baseHref, campaignTag, emailVal) {
+      try {
+        var u = new URL(baseHref);
+        if (emailVal) {
+          u.searchParams.set("wanted", "true");
+          u.searchParams.set("email", emailVal);
+        }
+        u.searchParams.set("utm_source", qs.get("src") || qs.get("utm_source") || "youtube");
+        u.searchParams.set("utm_medium", "interactive_lab");
+        u.searchParams.set("utm_campaign", campaignTag);
+        u.searchParams.set("referrer", "shorts_studio_" + campaignTag);
+        return u.toString();
+      } catch (_e) {
+        return baseHref;
+      }
+    }
 
     function fmtSec(sec) {
       if (sec < 0.001) return (sec * 1e6).toFixed(1) + " µs";
@@ -179,8 +228,13 @@
       var gumFreeUrl = isZh
         ? "https://wongu.gumroad.com/l/cosmic-visual-atlas-zh?option=k3MBVJgGPHY1eyD9Aroulg%3D%3D"
         : "https://wongu.gumroad.com/l/extreme-physics-visual-pack?option=CGOtGnRnIh4EHib6zSF23Q%3D%3D";
-      document.getElementById("btn-upsell-gumroad").href = gumProUrl;
+      var campTag = "lab_cosmic_" + curWorld.id + "_" + lang + (qs.get("vid") ? "_" + qs.get("vid") : "");
+      document.getElementById("btn-upsell-gumroad").href = buildAttributedUrl(gumProUrl, campTag, "");
       document.getElementById("btn-upsell-gumroad").textContent = isZh ? "🌌 典藏版 4K+300DPI 圖鑑包 ($15) ↗" : "🌌 Museum 4K+300DPI Compendium ($19) ↗";
+      var shBtn = document.getElementById("btn-share-challenge");
+      if (shBtn) shBtn.textContent = isZh ? "🔗 一鍵分享戰績挑戰" : "🔗 Share Survival Challenge";
+      var mBtn = document.getElementById("btn-motion-toggle");
+      if (mBtn) mBtn.textContent = motionPaused ? (isZh ? "▶ 繼續動畫" : "▶ Play Motion") : (isZh ? "⏸ 暫停動畫" : "⏸ Pause Motion");
       document.getElementById("cosmic-unlock-form").setAttribute("data-gumroad-free", gumFreeUrl);
       document.getElementById("worlds-heading").textContent = isZh ? "選擇空降星球（前 4 顆免費 · 填信箱 1 秒解鎖全部 25 顆）" : "Choose Drop World (4 Free · Unlock All 25 Worlds in 1 Tap)";
       document.getElementById("unlock-badge").textContent = (unlocked ? "25 / 25 Unlocked ✅" : "4 / 25 Free Unlocked");
@@ -188,6 +242,10 @@
       document.getElementById("unlock-sub").textContent = isZh
         ? "輸入常用信箱，立即在當前瀏覽器解鎖人馬座 A* 黑洞、木衛二冰下深海、木星金屬氫、磁星等全部 21 顆進階星球，並同步開啟預填好的 $0+ 免費入門包結帳頁。"
         : "Enter your email to instantly unlock all 21 Pro worlds (Sagittarius A*, Europa Ocean, Jupiter Metallic Hydrogen, Magnetar & more) right in your browser plus open the pre-filled $0+ Free 4-World Sampler.";
+      var emHint = document.getElementById("cosmic-email-hint");
+      if (emHint) emHint.textContent = isZh ? "格式範例：you@example.com（免信用卡、0 元立即領取）" : "Format: you@example.com ($0 free sampler, no card needed)";
+      var emErr = document.getElementById("cosmic-email-error");
+      if (emErr) emErr.innerHTML = '<span role="img" aria-label="Error">❌</span> ' + (isZh ? "請輸入有效信箱格式（如 you@example.com）。" : "Enter an email address in the format you@example.com.");
       var emEl = document.getElementById("cosmic-unlock-email");
       if (emEl) emEl.placeholder = isZh ? "輸入常用信箱，免費解鎖全部 25 顆星球..." : "Enter your email to unlock all 25 worlds free...";
       document.getElementById("btn-unlock-submit").textContent = isZh ? "⚡ 免費解鎖 25 星球＋領 $0 圖卡包" : "⚡ Unlock All 25 Worlds + $0 Sampler";
@@ -197,29 +255,34 @@
       SUITS.forEach(function(s) {
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "suit-btn" + (curSuit.id === s.id ? " active" : "");
+        var isAct = curSuit.id === s.id;
+        b.className = "suit-btn" + (isAct ? " active" : "");
+        b.setAttribute("aria-pressed", isAct ? "true" : "false");
         b.textContent = isZh ? s.zh : s.en;
-        b.onclick = function() { curSuit = s; renderControls(); };
+        b.onclick = function() { curSuit = s; renderControls(); drawFrame(cctx, cvs.width, cvs.height, animT, false); };
         sg.appendChild(b);
       });
 
       var wg = document.getElementById("world-grid");
       wg.innerHTML = "";
       WORLDS.forEach(function(w) {
-        var isLocked = !w.free && !unlocked;
+        var isLocked = !w.free && !unlocked && w.id !== previewWorldId;
+        var isAct = curWorld.id === w.id;
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "world-btn" + (curWorld.id === w.id ? " active" : "") + (isLocked ? " locked" : "");
+        b.className = "world-btn" + (isAct ? " active" : "") + (isLocked ? " locked" : "");
+        b.setAttribute("aria-pressed", isAct ? "true" : "false");
         b.textContent = (isLocked ? "🔒 " : "🪐 ") + (isZh ? w.zh : w.en);
         b.onclick = function() {
           if (isLocked) {
-            document.getElementById("unlock-panel").scrollIntoView({ behavior: "smooth" });
+            document.getElementById("unlock-panel").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
             var emInp = document.querySelector("#cosmic-unlock-form input[type='email']");
             if (emInp) emInp.focus();
             return;
           }
           curWorld = w;
           renderControls();
+          drawFrame(cctx, cvs.width, cvs.height, animT, false);
         };
         wg.appendChild(b);
       });
@@ -307,21 +370,93 @@
 
     var cvs = document.getElementById("sim-canvas");
     var cctx = cvs.getContext("2d");
+    var rafId = 0;
     function tick() {
+      if (motionPaused) {
+        rafId = 0;
+        return;
+      }
       animT += 0.025;
       drawFrame(cctx, cvs.width, cvs.height, animT, false);
-      requestAnimationFrame(tick);
+      rafId = requestAnimationFrame(tick);
     }
-    requestAnimationFrame(tick);
+    function startMotionLoop() {
+      if (!motionPaused && !rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+    function stopMotionLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+    drawFrame(cctx, cvs.width, cvs.height, animT, false);
+    if (!motionPaused) startMotionLoop();
+
+    function showShareTip(msg) {
+      var tip = document.getElementById("cosmic-share-tip");
+      if (!tip) return;
+      clearTimeout(shareTipTimer);
+      var outMsg = msg === lastShareTip ? msg + " " : msg;
+      lastShareTip = outMsg;
+      tip.textContent = outMsg;
+      tip.classList.add("show");
+      shareTipTimer = setTimeout(function() { tip.classList.remove("show"); tip.textContent = ""; }, 2600);
+    }
+    function legacyCopyText(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (_r) {}
+      try { return document.execCommand("copy"); } catch (_e) { return false; } finally { ta.remove(); }
+    }
+    async function shareChallenge() {
+      var isZh = lang === "zh";
+      var survStr = fmtSec(calcSurv(curWorld, curSuit));
+      var shareUrl = window.location.origin + window.location.pathname + "?world=" + encodeURIComponent(curWorld.id) + "&lang=" + encodeURIComponent(lang) + "&src=share_card";
+      var shareTextOnly = isZh
+        ? "我在《1秒極限宇宙生存模擬器》空降【" + curWorld.zh + "】撐了 " + survStr + "！你能在哪顆星球活最久？"
+        : "I survived " + survStr + " on " + curWorld.en + " in the 1-Second Cosmic Survival Lab! Can you beat it?";
+      var copyPayload = shareTextOnly + " " + shareUrl;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: isZh ? "1秒極限宇宙生存模擬器" : "1-Second Cosmic Survival Lab", text: shareTextOnly, url: shareUrl });
+          showShareTip(isZh ? "✅ 已開啟系統分享！" : "✅ Shared!");
+          return;
+        } catch (shareErr) {
+          if (shareErr && shareErr.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(copyPayload);
+        showShareTip(isZh ? "✅ 已複製戰績挑戰語＋連結，直接貼給朋友或留言區！" : "✅ Challenge text + link copied!");
+      } catch (_clipErr) {
+        var ok = legacyCopyText(copyPayload);
+        showShareTip(ok ? (isZh ? "✅ 已複製戰績挑戰語＋連結！" : "✅ Challenge copied!") : (isZh ? "⚠️ 複製失敗，請手動複製網址" : "⚠️ Copy failed"));
+      }
+    }
 
     document.getElementById("mass-slider").addEventListener("input", function(ev) {
       massKg = parseInt(ev.target.value, 10) || 70;
       renderControls();
+      drawFrame(cctx, cvs.width, cvs.height, animT, false);
     });
     document.getElementById("btn-lang-toggle").addEventListener("click", function() {
       lang = lang === "zh" ? "en" : "zh";
       renderControls();
+      drawFrame(cctx, cvs.width, cvs.height, animT, false);
     });
+    document.getElementById("btn-motion-toggle").addEventListener("click", function() {
+      motionPaused = !motionPaused;
+      if (motionPaused) stopMotionLoop(); else startMotionLoop();
+      renderControls();
+    });
+    document.getElementById("btn-share-challenge").addEventListener("click", function() { shareChallenge(); });
     document.getElementById("btn-export-png").addEventListener("click", function() {
       var off = document.createElement("canvas");
       off.width = 1080;
@@ -330,36 +465,56 @@
       var a = document.createElement("a");
       a.download = "cosmic_survival_" + curWorld.id + "_1080x1920.png";
       a.href = off.toDataURL("image/png");
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
     });
 
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     var form = document.getElementById("cosmic-unlock-form");
+    var emailInput = document.getElementById("cosmic-unlock-email");
+    function syncCosmicAria(el, forceValidate) {
+      if (!el) return;
+      var val = (el.value || "").trim();
+      var valid = EMAIL_RE.test(val);
+      var hasCssSupports = !!(window.CSS && typeof window.CSS.supports === "function");
+      if (forceValidate || el.classList.contains("user-invalid-fallback") || val.length > 0) {
+        el.classList.toggle("user-invalid-fallback", !valid && (forceValidate || el.dataset.touched === "1"));
+      }
+      el.classList.toggle("user-valid-fallback", valid);
+      var bad = el.classList.contains("user-invalid-fallback") || (!valid && hasCssSupports && window.CSS.supports("selector(:user-invalid)") && el.matches(":user-invalid"));
+      el.setAttribute("aria-invalid", bad ? "true" : "false");
+      var ids = ["cosmic-email-hint"];
+      if (bad) ids.push("cosmic-email-error");
+      el.setAttribute("aria-describedby", ids.join(" "));
+    }
+    if (emailInput) {
+      emailInput.addEventListener("blur", function() {
+        if ((emailInput.value || "").trim()) emailInput.dataset.touched = "1";
+        syncCosmicAria(emailInput, false);
+      });
+      emailInput.addEventListener("input", function() {
+        syncCosmicAria(emailInput, false);
+      });
+    }
     form.addEventListener("submit", function(ev) {
       ev.preventDefault();
       var inp = form.querySelector('input[type="email"]');
       var st = form.querySelector(".instant-unlock-status");
       var em = (inp && inp.value ? inp.value : "").trim();
-      if (!em || em.indexOf("@") < 1 || em.indexOf(".") < 3) {
-        if (st) st.textContent = "Please enter a valid email address.";
+      if (!EMAIL_RE.test(em)) {
+        if (inp) { inp.dataset.touched = "1"; syncCosmicAria(inp, true); inp.focus(); }
+        if (st) st.textContent = lang === "zh" ? "請輸入有效信箱格式（如 you@example.com）。" : "Please enter a valid email address.";
         return;
       }
+      if (inp) { inp.classList.remove("user-invalid-fallback"); inp.classList.add("user-valid-fallback"); syncCosmicAria(inp, false); }
       unlocked = true;
       try { window.localStorage.setItem("ep12_cosmic_unlocked", "1"); } catch (_e) {}
       renderControls();
       var gumBase = form.getAttribute("data-gumroad-free") || "";
       if (gumBase) {
-        try {
-          var u = new URL(gumBase);
-          u.searchParams.set("wanted", "true");
-          u.searchParams.set("email", em);
-          u.searchParams.set("utm_source", qs.get("src") || qs.get("utm_source") || "youtube");
-          u.searchParams.set("utm_medium", "interactive_lab");
-          u.searchParams.set("utm_campaign", "lab_cosmic_" + lang + (qs.get("vid") ? "_" + qs.get("vid") : ""));
-          u.searchParams.set("referrer", "shorts_studio_lab_cosmic_" + (qs.get("vid") || qs.get("src") || lang));
-          window.open(u.toString(), "_blank", "noopener");
-        } catch (e) {
-          window.open(gumBase, "_blank", "noopener");
-        }
+        var campTag = "lab_cosmic_" + curWorld.id + "_" + lang + (qs.get("vid") ? "_" + qs.get("vid") : "");
+        window.open(buildAttributedUrl(gumBase, campTag, em), "_blank", "noopener");
       }
       if (st) st.textContent = (lang === "zh" ? "✅ 已立即解鎖全部 25 顆星球！並同步開啟預填好的 $0 免費圖卡包：" : "✅ All 25 worlds unlocked immediately! Pre-filled $0 sampler opened for ") + em;
     });

@@ -15,10 +15,11 @@
     .topbar { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:14px; font-size:13px; }
     .topbar a { color:var(--cyan); text-decoration:none; font-weight:600; }
     .panel { background:rgba(17,28,51,.9); border:1px solid var(--border); border-radius:18px; padding:16px; margin-bottom:14px; }
+    .panel-deferred { content-visibility:auto; contain-intrinsic-size:auto none auto 300px; }
     h1 { margin:6px 0; font-size:24px; line-height:1.25; }
     .sub { margin:0 0 12px; color:var(--muted); font-size:14px; line-height:1.55; }
     .preset-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
-    .preset-btn { padding:8px 13px; border-radius:999px; border:1px solid var(--border); background:#0c1528; color:var(--text); font-size:12.5px; font-weight:700; cursor:pointer; }
+    .preset-btn { padding:8px 13px; border-radius:999px; border:1px solid var(--border); background:#0c1528; color:var(--text); font-size:12.5px; font-weight:700; cursor:pointer; touch-action:manipulation; min-block-size:40px; }
     .preset-btn.active { border-color:var(--cyan); color:var(--cyan); background:rgba(56,224,255,.14); }
     .grid { display:grid; grid-template-columns:1fr; gap:14px; }
     @media (min-width:780px) { .grid { grid-template-columns:1.25fr 0.95fr; } }
@@ -27,10 +28,19 @@
     .field label { display:block; font-size:11.5px; color:var(--muted); margin-bottom:3px; font-weight:700; text-transform:uppercase; }
     .field input { width:100%; padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:#080f1e; color:#f8fafc; font-size:13.5px; }
     .bar-row { display:grid; grid-template-columns:1.4fr 0.8fr; gap:8px; margin-bottom:7px; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 15px; border-radius:12px; border:none; font-weight:800; font-size:13.5px; cursor:pointer; text-decoration:none; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 15px; border-radius:12px; border:none; font-weight:800; font-size:13.5px; cursor:pointer; text-decoration:none; touch-action:manipulation; min-inline-size:44px; min-block-size:44px; }
     .btn-cyan { background:linear-gradient(135deg,#38e0ff,#2563eb); color:#04111f; }
     .btn-emerald { background:linear-gradient(135deg,#34d399,#059669); color:#031b12; }
     .btn-ghost { background:#0c1528; border:1px solid var(--border); color:var(--text); }
+    .share-tip { display:inline-block; font-size:12.5px; color:var(--emerald); font-weight:700; min-height:18px; opacity:0; transition:opacity .15s; margin-top:4px; }
+    .share-tip.show { opacity:1; }
+    .field-hint { display:block; width:100%; font-size:12px; color:var(--muted); margin-bottom:2px; }
+    .field-error { display:none; width:100%; font-size:12.5px; color:var(--coral); font-weight:600; margin-top:2px; }
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    input[type="email"]:is(:user-invalid, .user-invalid-fallback) { border-color:var(--coral) !important; background:rgba(255,92,108,.12) !important; }
+    input[type="email"]:is(:user-valid, .user-valid-fallback):not(.user-invalid-fallback) { border-color:var(--emerald) !important; }
+    .instant-unlock-form:has(input[type="email"]:is(:user-invalid, .user-invalid-fallback)) .field-error { display:block; }
+    @media (prefers-reduced-motion: reduce) { .share-tip { transition:opacity .05s; } }
     .foot { text-align:center; font-size:12.5px; color:var(--muted); margin-top:18px; }
     .foot a { color:var(--cyan); text-decoration:none; }
   </style>
@@ -46,20 +56,22 @@
       <h1>2-Second Dark-Mode 1080p SEC &amp; AI Chart Studio</h1>
       <p class="sub">Pick a verified preset or type your own 4 metrics below — render crisp broadcast-grade 16:9 or 9:16 PNG charts right in your browser, then grab our standalone offline Python engine ($0+).</p>
 
-      <div class="preset-row" id="preset-row">
-        <button type="button" class="preset-btn active" data-preset="sec">Costco 3.8% SEC Margin</button>
-        <button type="button" class="preset-btn" data-preset="nvidia">NVIDIA 75% AI Margin</button>
-        <button type="button" class="preset-btn" data-preset="python">After Effects 15h vs Python 2s</button>
-        <button type="button" class="preset-btn" data-preset="saas">SaaS Decoy Pricing AOV</button>
+      <div class="preset-row" id="preset-row" role="group" aria-label="Chart presets">
+        <button type="button" class="preset-btn active" data-preset="sec" aria-pressed="true">Costco 3.8% SEC Margin</button>
+        <button type="button" class="preset-btn" data-preset="nvidia" aria-pressed="false">NVIDIA 75% AI Margin</button>
+        <button type="button" class="preset-btn" data-preset="python" aria-pressed="false">After Effects 15h vs Python 2s</button>
+        <button type="button" class="preset-btn" data-preset="saas" aria-pressed="false">SaaS Decoy Pricing AOV</button>
       </div>
 
       <div class="grid">
         <div>
-          <canvas id="chart-canvas" width="960" height="540"></canvas>
+          <canvas id="chart-canvas" width="960" height="540" role="img" aria-label="Dark-mode 1080p chart preview canvas"></canvas>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
             <button type="button" class="btn btn-cyan" id="btn-export-169">⬇ Export 1920&times;1080 PNG (16:9)</button>
             <button type="button" class="btn btn-emerald" id="btn-export-916">⬇ Export 1080&times;1920 PNG (Shorts 9:16)</button>
+            <button type="button" class="btn btn-ghost" id="btn-share-chart">🔗 Share Preset Link</button>
           </div>
+          <span id="datadoc-share-tip" class="share-tip" role="status"></span>
         </div>
         <div>
           <div class="field"><label for="inp-kicker">Top Kicker Badge</label><input id="inp-kicker" type="text" /></div>
@@ -70,17 +82,20 @@
       </div>
     </section>
 
-    <section class="panel" style="border:1.5px solid rgba(56,224,255,.42);background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(37,99,235,.15));">
+    <section class="panel panel-deferred" style="border:1.5px solid rgba(56,224,255,.42);background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(37,99,235,.15));">
       <h2 style="margin:0 0 6px;font-size:18px;">⚡ Unlock Full Offline Python 1080p Engine ($0+) + Automated Batch Video Kit</h2>
       <p class="sub">Want animated 24fps MP4s from CSV/JSON with zero API keys? Enter your email for instant 1-tap download of <code>Apex_DataDoc_Tier0_Free_1080p_Chart_Kit.zip</code> + pre-filled Gumroad $0+ checkout.</p>
-      <form class="instant-unlock-form" id="datadoc-unlock-form" data-channel="lab_datadoc" data-gumroad-free="https://wongu.gumroad.com/l/apex-datadoc-free-renderer" data-direct-zip="/shorts-studio-app/b2b/assets/Apex_DataDoc_Tier0_Free_1080p_Chart_Kit.zip" style="display:flex;flex-wrap:wrap;gap:8px;">
-        <input type="email" name="email" required autocomplete="email" placeholder="Enter your work or creator email for instant $0 Python kit..." style="flex:1 1 250px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid rgba(56,224,255,.38);background:#080f1e;color:#f8fafc;font-size:14px;" />
+      <form class="instant-unlock-form" id="datadoc-unlock-form" novalidate data-channel="lab_datadoc" data-gumroad-free="https://wongu.gumroad.com/l/apex-datadoc-free-renderer" data-direct-zip="/shorts-studio-app/b2b/assets/Apex_DataDoc_Tier0_Free_1080p_Chart_Kit.zip" style="display:flex;flex-wrap:wrap;gap:8px;">
+        <label for="datadoc-unlock-email" class="sr-only">Email address for instant free Python chart kit</label>
+        <span id="datadoc-email-hint" class="field-hint">Format: you@example.com ($0 instant .zip download, no card needed)</span>
+        <input type="email" id="datadoc-unlock-email" name="email" required pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" autocomplete="email" aria-invalid="false" aria-describedby="datadoc-email-hint" data-error="datadoc-email-error" placeholder="Enter your work or creator email for instant $0 Python kit..." style="flex:1 1 250px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid rgba(56,224,255,.38);background:#080f1e;color:#f8fafc;font-size:14px;" />
         <button type="submit" class="btn btn-emerald">⚡ Instant $0 Python Kit + .zip Download</button>
+        <div id="datadoc-email-error" class="field-error"><span role="img" aria-label="Error">❌</span> Enter an email address in the format you@example.com.</div>
         <div class="instant-unlock-status" aria-live="polite" style="flex:1 0 100%;font-size:13px;color:var(--emerald);"></div>
       </form>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
-        <a class="btn btn-ghost" href="https://wongu.gumroad.com/l/5-second-ai-playbook" target="_blank" rel="noopener">Get $29 Complete Automation Pack &#8599;</a>
-        <a class="btn btn-ghost" href="https://wongu.gumroad.com/l/50-brand-playbooks" target="_blank" rel="noopener">Get $29 50-Brand SEC Playbook &#8599;</a>
+        <a class="btn btn-ghost attr-cta" data-base="https://wongu.gumroad.com/l/5-second-ai-playbook" href="https://wongu.gumroad.com/l/5-second-ai-playbook" target="_blank" rel="noopener">Get $29 Complete Automation Pack &#8599;</a>
+        <a class="btn btn-ghost attr-cta" data-base="https://wongu.gumroad.com/l/50-brand-playbooks" href="https://wongu.gumroad.com/l/50-brand-playbooks" target="_blank" rel="noopener">Get $29 50-Brand SEC Playbook &#8599;</a>
         <a class="btn btn-ghost" href="/shorts-studio-app/b2b/#book">Book $149 Pilot / $499 Custom B2B Data-Doc &rarr;</a>
       </div>
     </section>
@@ -141,7 +156,7 @@
       }
     };
     var initKey = (qs.get("preset") || "sec").toLowerCase();
-    if (!PRESETS[initKey]) initKey = "sec";
+    if (!Object.prototype.hasOwnProperty.call(PRESETS, initKey)) initKey = "sec";
     var state = JSON.parse(JSON.stringify(PRESETS[initKey]));
 
     function buildInputs() {
@@ -156,11 +171,13 @@
         var lInp = document.createElement("input");
         lInp.value = r.label;
         lInp.placeholder = "Metric label";
+        lInp.setAttribute("aria-label", "Row " + (idx + 1) + " metric label");
         lInp.oninput = function() { state.rows[idx].label = lInp.value; drawPreview(); };
         var vInp = document.createElement("input");
         vInp.type = "number";
         vInp.step = "any";
         vInp.value = r.val;
+        vInp.setAttribute("aria-label", "Row " + (idx + 1) + " numeric value");
         vInp.oninput = function() { state.rows[idx].val = parseFloat(vInp.value) || 0; drawPreview(); };
         div.appendChild(lInp);
         div.appendChild(vInp);
@@ -236,16 +253,72 @@
     document.getElementById("inp-title").oninput = function(e) { state.title = e.target.value; drawPreview(); };
     document.getElementById("inp-unit").oninput = function(e) { state.unit = e.target.value; drawPreview(); };
 
+    var activePreset = initKey;
+    var lastShareTip = "";
+    var shareTipTimer = null;
+
+    function attrUrl(baseHref, emailVal) {
+      try {
+        var u = new URL(baseHref);
+        if (emailVal) {
+          u.searchParams.set("wanted", "true");
+          u.searchParams.set("email", emailVal);
+        }
+        var camp = "lab_datadoc_" + activePreset + (qs.get("vid") ? "_" + qs.get("vid") : "");
+        u.searchParams.set("utm_source", qs.get("src") || qs.get("utm_source") || "youtube");
+        u.searchParams.set("utm_medium", "interactive_lab");
+        u.searchParams.set("utm_campaign", camp);
+        u.searchParams.set("referrer", "shorts_studio_" + camp);
+        return u.toString();
+      } catch (_e) {
+        return baseHref;
+      }
+    }
+    function refreshAttributedLinks() {
+      document.querySelectorAll("a.attr-cta").forEach(function(a) {
+        var base = a.getAttribute("data-base");
+        if (base) a.href = attrUrl(base, "");
+      });
+    }
+    function showShareTip(msg) {
+      var tip = document.getElementById("datadoc-share-tip");
+      if (!tip) return;
+      clearTimeout(shareTipTimer);
+      var outMsg = msg === lastShareTip ? msg + " " : msg;
+      lastShareTip = outMsg;
+      tip.textContent = outMsg;
+      tip.classList.add("show");
+      shareTipTimer = setTimeout(function() { tip.classList.remove("show"); tip.textContent = ""; }, 2600);
+    }
+    function legacyCopyText(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (_r) {}
+      try { return document.execCommand("copy"); } catch (_e) { return false; } finally { ta.remove(); }
+    }
+
     document.querySelectorAll(".preset-btn").forEach(function(btn) {
-      if (btn.getAttribute("data-preset") === initKey) btn.classList.add("active"); else btn.classList.remove("active");
+      var isInit = btn.getAttribute("data-preset") === initKey;
+      btn.classList.toggle("active", isInit);
+      btn.setAttribute("aria-pressed", isInit ? "true" : "false");
       btn.addEventListener("click", function() {
         var pk = btn.getAttribute("data-preset");
-        if (!PRESETS[pk]) return;
-        document.querySelectorAll(".preset-btn").forEach(function(x) { x.classList.remove("active"); });
-        btn.classList.add("active");
+        if (!Object.prototype.hasOwnProperty.call(PRESETS, pk)) return;
+        activePreset = pk;
+        document.querySelectorAll(".preset-btn").forEach(function(x) {
+          var hit = x === btn;
+          x.classList.toggle("active", hit);
+          x.setAttribute("aria-pressed", hit ? "true" : "false");
+        });
         state = JSON.parse(JSON.stringify(PRESETS[pk]));
         buildInputs();
         drawPreview();
+        refreshAttributedLinks();
       });
     });
 
@@ -256,21 +329,71 @@
       var a = document.createElement("a");
       a.download = "apex_datadoc_" + tag + "_" + w + "x" + h + ".png";
       a.href = off.toDataURL("image/png");
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
     }
     document.getElementById("btn-export-169").onclick = function() { exportSize(1920, 1080, "16x9"); };
     document.getElementById("btn-export-916").onclick = function() { exportSize(1080, 1920, "shorts_9x16"); };
+    document.getElementById("btn-share-chart").onclick = async function() {
+      var shareUrl = window.location.origin + window.location.pathname + "?preset=" + encodeURIComponent(activePreset) + "&src=share_card";
+      var shareTextOnly = "Free 2-Second Dark-Mode 1080p Chart Studio (" + (state.title || activePreset) + ")";
+      var copyPayload = shareTextOnly + ": " + shareUrl;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Apex Data-Doc 1080p Chart Studio", text: shareTextOnly, url: shareUrl });
+          showShareTip("✅ Shared!");
+          return;
+        } catch (shareErr) {
+          if (shareErr && shareErr.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(copyPayload);
+        showShareTip("✅ Preset link copied to clipboard!");
+      } catch (_ce) {
+        showShareTip(legacyCopyText(copyPayload) ? "✅ Preset link copied!" : "⚠️ Copy failed");
+      }
+    };
 
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     var form = document.getElementById("datadoc-unlock-form");
+    var emailInp = document.getElementById("datadoc-unlock-email");
+    function syncDdAria(el, forceValidate) {
+      if (!el) return;
+      var val = (el.value || "").trim();
+      var valid = EMAIL_RE.test(val);
+      var hasCssSupports = !!(window.CSS && typeof window.CSS.supports === "function");
+      if (forceValidate || el.classList.contains("user-invalid-fallback") || val.length > 0) {
+        el.classList.toggle("user-invalid-fallback", !valid && (forceValidate || el.dataset.touched === "1"));
+      }
+      el.classList.toggle("user-valid-fallback", valid);
+      var bad = el.classList.contains("user-invalid-fallback") || (!valid && hasCssSupports && window.CSS.supports("selector(:user-invalid)") && el.matches(":user-invalid"));
+      el.setAttribute("aria-invalid", bad ? "true" : "false");
+      var ids = ["datadoc-email-hint"];
+      if (bad) ids.push("datadoc-email-error");
+      el.setAttribute("aria-describedby", ids.join(" "));
+    }
+    if (emailInp) {
+      emailInp.addEventListener("blur", function() {
+        if ((emailInp.value || "").trim()) emailInp.dataset.touched = "1";
+        syncDdAria(emailInp, false);
+      });
+      emailInp.addEventListener("input", function() {
+        syncDdAria(emailInp, false);
+      });
+    }
     form.addEventListener("submit", function(ev) {
       ev.preventDefault();
       var inp = form.querySelector('input[type="email"]');
       var st = form.querySelector(".instant-unlock-status");
       var em = (inp && inp.value ? inp.value : "").trim();
-      if (!em || em.indexOf("@") < 1 || em.indexOf(".") < 3) {
+      if (!EMAIL_RE.test(em)) {
+        if (inp) { inp.dataset.touched = "1"; syncDdAria(inp, true); inp.focus(); }
         if (st) st.textContent = "Please enter a valid email address.";
         return;
       }
+      if (inp) { inp.classList.remove("user-invalid-fallback"); inp.classList.add("user-valid-fallback"); syncDdAria(inp, false); }
       var zipUrl = form.getAttribute("data-direct-zip") || "";
       var gumBase = form.getAttribute("data-gumroad-free") || "";
       if (zipUrl) {
@@ -279,24 +402,14 @@
         document.body.appendChild(dl); dl.click(); document.body.removeChild(dl);
       }
       if (gumBase) {
-        try {
-          var u = new URL(gumBase);
-          u.searchParams.set("wanted", "true");
-          u.searchParams.set("email", em);
-          u.searchParams.set("utm_source", qs.get("src") || qs.get("utm_source") || "youtube");
-          u.searchParams.set("utm_medium", "interactive_lab");
-          u.searchParams.set("utm_campaign", "lab_datadoc_" + (qs.get("vid") || "studio"));
-          u.searchParams.set("referrer", "shorts_studio_lab_datadoc_" + (qs.get("vid") || qs.get("src") || "studio"));
-          window.open(u.toString(), "_blank", "noopener");
-        } catch (e) {
-          window.open(gumBase, "_blank", "noopener");
-        }
+        window.open(attrUrl(gumBase, em), "_blank", "noopener");
       }
       if (st) st.textContent = "✅ Download started! Pre-filled $0 Apex Data-Doc Renderer checkout opened for " + em + ".";
     });
 
     buildInputs();
     drawPreview();
+    refreshAttributedLinks();
   })();
   </script>
 </body>

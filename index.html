@@ -262,13 +262,17 @@
   </main>
   <script>
   (function() {
+    var mkParams = new URLSearchParams(window.location.search || "");
+    var mkSrc = (mkParams.get("src") || mkParams.get("utm_source") || "youtube").trim();
+    var mkVid = (mkParams.get("vid") || "").trim();
+    var mkMed = (mkParams.get("utm_medium") || "bio_hub").trim();
     document.querySelectorAll(".instant-unlock-form").forEach(function(form) {
       form.addEventListener("submit", function(ev) {
         ev.preventDefault();
         var inp = form.querySelector('input[type="email"]');
         var st = form.querySelector(".instant-unlock-status");
         var em = (inp && inp.value ? inp.value : "").trim();
-        if (!em || em.indexOf("@") < 1 || em.indexOf(".") < 3) {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) {
           if (st) st.textContent = "Please enter a valid email address.";
           return;
         }
@@ -288,9 +292,10 @@
             var u = new URL(gumBase);
             u.searchParams.set("wanted", "true");
             u.searchParams.set("email", em);
-            u.searchParams.set("utm_source", "youtube");
-            u.searchParams.set("utm_medium", "bio_hub");
-            u.searchParams.set("utm_campaign", ch + "_1tap_unlock");
+            u.searchParams.set("utm_source", mkSrc || "youtube");
+            u.searchParams.set("utm_medium", mkMed || "bio_hub");
+            u.searchParams.set("utm_campaign", ch + (mkVid ? "_" + mkVid : "_1tap_unlock"));
+            u.searchParams.set("referrer", "shorts_studio_" + ch + (mkVid ? "_" + mkVid : ""));
             window.open(u.toString(), "_blank", "noopener");
           } catch (e) {
             window.open(gumBase, "_blank", "noopener");

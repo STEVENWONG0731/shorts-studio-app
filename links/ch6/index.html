@@ -279,7 +279,7 @@
         var inp = form.querySelector('input[type="email"]');
         var st = form.querySelector(".instant-unlock-status");
         var em = (inp && inp.value ? inp.value : "").trim();
-        if (!em || em.indexOf("@") < 1 || em.indexOf(".") < 3) {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) {
           if (st) st.textContent = "Please enter a valid email address.";
           return;
         }
