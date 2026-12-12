@@ -296,5 +296,53 @@
       <a href="/shorts-studio-app/links/">Home</a>
     </div>
   </main>
+
+<script data-ep14-funnel="1">
+(function(){
+  var BASE = "https://34-124-166-80.sslip.io:8502";
+  var DEF_CH = "";
+  var qs = new URLSearchParams(window.location.search || '');
+  var pagePath = (window.location.pathname || '/').slice(0, 120);
+  var chKey = (qs.get('ch') || DEF_CH || '').toLowerCase();
+  var vid = (qs.get('vid') || '').trim().slice(0, 24);
+  var utmSrc = (qs.get('src') || qs.get('utm_source') || 'direct').slice(0, 48);
+  var utmCamp = (qs.get('utm_campaign') || '').slice(0, 80);
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function sendPost(ep, payload) {
+    try {
+      fetch(BASE + ep, { method: 'POST', mode: 'cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) }).catch(function(){});
+    } catch (_e) {}
+  }
+  function track(evType, itemId) {
+    sendPost('/api/public/funnel/event', { event_type: evType, page_path: pagePath, channel_key: chKey, video_id: vid, utm_source: utmSrc, utm_campaign: utmCamp, item_id: (itemId || '').slice(0, 80) });
+  }
+  window.__shortsTrackFunnel = track;
+  window.__shortsCaptureLead = function(email, offerSlug) {
+    var em = String(email || '').trim().toLowerCase();
+    if (!EMAIL_RE.test(em)) return;
+    sendPost('/api/public/funnel/lead', { email: em, channel_key: chKey, video_id: vid, source_page: pagePath, offer_slug: (offerSlug || '').slice(0, 64), utm_source: utmSrc, utm_campaign: utmCamp });
+  };
+  track('page_view', qs.get('world') || qs.get('preset') || '');
+  document.addEventListener('click', function(ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('a,button') : null;
+    if (!t) return;
+    var id = t.id || '';
+    var href = t.getAttribute('href') || '';
+    if (id === 'btn-share-challenge' || id === 'btn-share-chart') { track('share_click', id); }
+    else if (id === 'btn-export-png' || id === 'btn-export-169' || id === 'btn-export-916') { track('png_export', id); }
+    else if (href.indexOf('gumroad.com') !== -1 || t.hasAttribute('data-gumroad-free') || (t.closest && t.closest('form[data-gumroad-free]'))) { track('cta_click', href.slice(-60) || id || 'gumroad_cta'); }
+  }, true);
+  document.addEventListener('submit', function(ev) {
+    var fm = ev.target;
+    if (!fm || !fm.querySelector) return;
+    var inp = fm.querySelector('input[type="email"]');
+    if (!inp) return;
+    var em = (inp.value || '').trim().toLowerCase();
+    var gmAttr = fm.getAttribute('data-gumroad-free') || '';
+    var gmSlug = gmAttr.indexOf('/l/') !== -1 ? gmAttr.split('/l/')[1].split(/[?#]/)[0] : '';
+    if (EMAIL_RE.test(em)) { window.__shortsCaptureLead(em, fm.getAttribute('data-offer') || gmSlug || fm.id || 'unlock'); }
+  }, true);
+})();
+</script>
 </body>
 </html>
